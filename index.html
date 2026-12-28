@@ -25,7 +25,7 @@ header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-co
 <div class="bottom"><div class="paint"><button class="active" data-mode="2" aria-pressed="true"><i class="swatch s-light"></i>明るい</button><button data-mode="1" aria-pressed="false"><i class="swatch s-dark"></i>暗い</button><button data-mode="0" aria-pressed="false"><i class="swatch s-erase"></i>消す</button></div><div class="actions"><button id="undo">↶ 戻す</button><button id="hint">💡 ヒント</button><button id="remaining">数字補助</button><button id="next">次のエリア ›</button></div></div>
 </div>
 <div class="overlay" id="mapDialog" hidden><div class="dialog"><div class="dialogtop"><h2>庭の全体図</h2><button data-close>閉じる</button></div><div id="mapSummary" style="font-size:13px;color:var(--muted)"></div><div class="mapwrap"><canvas id="map" aria-label="エリア選択マップ"></canvas></div><div class="maplegend"><span><i style="background:#526f68"></i>未着手</span><span><i style="background:#a18c56"></i>途中</span><span><i style="background:#8bc3a4"></i>完成した絵</span><span><i style="background:#f2d18b"></i>現在地</span></div><p>地図をタップして好きなエリアへ移動できます。完成済みの部分は実際の絵で表示します。</p><button id="mapNext" class="primary" style="width:100%">次の未完成エリアへ</button><button id="artSave" style="width:100%;margin-top:8px" hidden>完成した作品を画像で保存</button></div></div>
-<div class="overlay" id="settingsDialog" hidden><div class="dialog"><div class="dialogtop"><h2>設定</h2><button data-close>閉じる</button></div><div class="formrow"><span>効果音</span><input type="checkbox" id="sound" checked></div><div class="formrow"><span>効果音の音量 <span id="volumeText"></span></span><input type="range" id="volume" min="0" max="100" value="35"></div><div class="formrow"><span>タップした周囲9マスを強調</span><input type="checkbox" id="focusToggle" checked></div><div class="formrow"><span>数字補助（残りの明マスを表示）</span><input type="checkbox" id="remainingToggle"></div><h3>作品のサイズ</h3><p>サイズごとに進捗を保存します。作品「星降る谷」を少しずつ完成させよう。</p><div class="sizebuttons"><button data-size="200"><b>4万</b>200 × 200</button><button data-size="500"><b>25万</b>500 × 500</button><button data-size="1000"><b>100万</b>1000 × 1000</button></div><h3>保存データ</h3><div class="stackbtn"><button id="backup">バックアップ</button><button id="restore">復元</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p>同じブラウザの中に自動保存されます。端末変更やブラウザのデータ消去に備えてバックアップをおすすめします。</p></div></div>
+<div class="overlay" id="settingsDialog" hidden><div class="dialog"><div class="dialogtop"><h2>設定</h2><button data-close>閉じる</button></div><div class="formrow"><span>効果音</span><input type="checkbox" id="sound" checked></div><div class="formrow"><span>効果音の音量 <span id="volumeText"></span></span><input type="range" id="volume" min="0" max="100" value="35"></div><div class="formrow"><span>タップした周囲9マスを強調</span><input type="checkbox" id="focusToggle" checked></div><div class="formrow"><span>数字補助（残りの明マスを表示）</span><input type="checkbox" id="remainingToggle"></div><h3>作品のサイズ</h3><p>サイズごとに違う絵が待っています。進捗はそれぞれ保存されます。</p><div class="sizebuttons"><button data-size="200"><b>4万</b>200 × 200</button><button data-size="500"><b>25万</b>500 × 500</button><button data-size="1000"><b>100万</b>1000 × 1000</button></div><h3>保存データ</h3><div class="stackbtn"><button id="backup">バックアップ</button><button id="restore">復元</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p>同じブラウザの中に自動保存されます。端末変更やブラウザのデータ消去に備えてバックアップをおすすめします。</p></div></div>
 <div class="overlay" id="helpDialog" hidden><div class="dialog"><div class="dialogtop"><h2>遊び方</h2><button data-close>閉じる</button></div><div class="helpitem"><div class="helpnum">9</div><div><b>数字は明るいマスの個数</b><br>数字自身を含む3×3のうち、同じエリアにあるマスだけを数えます。エリア外は数えません。</div></div><div class="helpitem"><div class="helpnum">0</div><div><b>確定できるところから</b><br>0なら対象はすべて暗い。残りの明マス数が未確定マスと同じなら、残りはすべて明るい。隣り合う数字の差でも確定できます。</div></div><div class="helpitem"><div class="helpnum">☀</div><div><b>小さな手がかり</b><br>太陽は明、月は暗と確定している手がかり。論理で解けるよう必要に応じて置いてあります。手がかりも自分でタップして塗ります。</div></div><div class="helpitem"><div class="helpnum">⇄</div><div><b>タップ・スワイプ・ピンチ</b><br>下のボタンで色を選択、タップで塗る。ドラッグで移動、二本指や＋−でズーム。PCでは 1：明・2：暗・3：消す、Ctrl+Z で取り消し。</div></div><div class="helpitem"><div class="helpnum">✧</div><div><b>完成したエリアから絵が見える</b><br>全マスが正解になるとエリアの絵が現れます。時間制限やペナルティはありません。</div></div><button class="primary" data-close style="width:100%">遊ぶ</button></div></div>
 <script>
 'use strict';
@@ -89,6 +89,98 @@ function loadArt(){
  // Correlated dither makes gentle but non-trivial patches. Colour is uncovered only on completion.
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let p=y*N+x,j=p*4,l=(data[j]*.2126+data[j+1]*.7152+data[j+2]*.0722)/255;let smooth=hash(Math.floor(x/4),Math.floor(y/4),8)*.22+hash(Math.floor(x/2),Math.floor(y/2),9)*.20+hash(x,y,12)*.58;let prob=clamp(.34+l*.32,.36,.66);let b=smooth<prob?L:D;bits[p]=b;let v=b===L?1.085:.90;data[j]=clamp(Math.round(data[j]*v),0,255);data[j+1]=clamp(Math.round(data[j+1]*v),0,255);data[j+2]=clamp(Math.round(data[j+2]*v),0,255)}
  g.putImageData(artData,0,0);
+ // Keep the exact original puzzle bits, clue positions and saves for all sizes.
+ // The two smaller sizes have their own independent completion illustrations.
+ if(N!==1000){
+  drawSecretArtwork(g,N);
+  artData=g.getImageData(0,0,N,N);let pixels=artData.data;
+  for(let i=0;i<bits.length;i++){let j=i*4,v=bits[i]===L?1.065:.925;for(let c=0;c<3;c++)pixels[j+c]=clamp(Math.round(pixels[j+c]*v),0,255)}
+  g.putImageData(artData,0,0);
+ }
+}
+function drawSecretArtwork(g,size){
+ const R=rng(size*83+513);
+ g.save();g.setTransform(size/1000,0,0,size/1000,0,0);g.globalAlpha=1;
+ function ellipse(x,y,rx,ry,color,rot=0){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,Math.PI*2);g.fill()}
+ function shape(color,draw,stroke=null,width=1){g.beginPath();draw(g);g.closePath();g.fillStyle=color;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
+ function poly(color,points){shape(color,c=>points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)))}
+ function line(color,w,draw){g.beginPath();draw(g);g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()}
+ function rounded(x,y,w,h,r,color){shape(color,c=>{c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y)})}
+ function grad(x1,y1,x2,y2,stops){let z=g.createLinearGradient(x1,y1,x2,y2);stops.forEach(([p,c])=>z.addColorStop(p,c));return z}
+ if(size===200){
+  g.fillStyle=grad(0,0,1000,1000,[[0,'#f7d8b0'],[.5,'#e6a78d'],[1,'#b87676']]);g.fillRect(0,0,1000,1000);
+  // Window light and a warm, original indoor illustration.
+  g.fillStyle='#f2bb9e';g.fillRect(0,0,1000,665);
+  for(let x=0;x<1000;x+=122){g.fillStyle='#e8ad9630';g.fillRect(x,0,4,680)}
+  rounded(77,87,846,574,35,'#ae7169');
+  rounded(98,108,804,530,23,'#714d56');
+  g.save();g.beginPath();g.rect(115,125,770,494);g.clip();
+  g.fillStyle=grad(0,125,0,620,[[0,'#719dad'],[.54,'#afd1ba'],[1,'#f2dca4']]);g.fillRect(115,125,770,500);
+  ellipse(723,220,83,83,'#fff0b7');
+  poly('#89aa97',[[115,490],[237,325],[369,467],[482,286],[628,464],[754,325],[885,485],[885,620],[115,620]]);
+  poly('#6a9384',[[115,530],[278,420],[397,505],[575,403],[731,491],[885,415],[885,620],[115,620]]);
+  for(let i=0;i<34;i++){let x=120+R()*765,y=520+R()*85,sz=16+R()*36;poly('#527d73',[[x,y-sz],[x-sz*.38,y],[x+sz*.38,y]])}
+  for(let i=0;i<17;i++){let x=130+R()*730,y=160+R()*300;if(i%3===0){line('#f5e5bf',3,c=>{c.moveTo(x-9,y+3);c.quadraticCurveTo(x,y-7,x+9,y+3);c.quadraticCurveTo(x+17,y-5,x+25,y+4)})}}
+  g.restore();
+  g.fillStyle='#835d62';g.fillRect(486,111,22,510);g.fillRect(105,350,790,19);g.fillStyle='#f5d3af';g.fillRect(77,615,846,30);
+  // Table, cloth and books.
+  g.fillStyle=grad(0,654,0,1000,[[0,'#b47463'],[1,'#663f50']]);g.fillRect(0,654,1000,346);
+  for(let y=690;y<1000;y+=61)line('#79495055',3,c=>{c.moveTo(0,y);c.lineTo(1000,y)});
+  ellipse(504,846,344,113,'#563e52');ellipse(504,826,321,108,'#edc998');ellipse(504,826,292,87,'#cf907f');
+  for(let i=0;i<18;i++){let angle=i/18*Math.PI*2;ellipse(504+Math.cos(angle)*276,826+Math.sin(angle)*75,12,5,'#ffe5b4',angle)}
+  // A small original sleeping animal, with a sweeping tail and round ears.
+  ellipse(510,746,230,96,'#785053');
+  ellipse(512,708,210,100,'#d68e65');
+  ellipse(487,697,173,76,'#ecb785');
+  ellipse(617,710,92,68,'#f4ce9e');
+  line('#a96660',52,c=>{c.moveTo(645,770);c.bezierCurveTo(809,781,824,640,739,628)});
+  line('#db9a71',35,c=>{c.moveTo(646,761);c.bezierCurveTo(797,773,811,644,738,632)});
+  ellipse(357,684,112,115,'#ae7062');
+  shape('#d8946b',c=>{c.moveTo(260,643);c.quadraticCurveTo(249,547,282,532);c.lineTo(348,594);c.quadraticCurveTo(380,565,413,589);c.lineTo(462,539);c.quadraticCurveTo(487,567,468,647);c.bezierCurveTo(491,743,438,782,357,780);c.bezierCurveTo(277,778,224,731,260,643)});
+  poly('#f0b2a0',[[276,553],[293,627],[326,603]]);poly('#efb39e',[[451,556],[421,605],[457,627]]);
+  ellipse(362,715,88,53,'#f5d2a5');
+  line('#67434d',6,c=>{c.moveTo(283,681);c.quadraticCurveTo(305,699,329,680);c.moveTo(390,681);c.quadraticCurveTo(413,699,435,680)});
+  ellipse(359,706,11,7,'#8e5559');line('#8e5559',3,c=>{c.moveTo(359,709);c.lineTo(359,717);c.quadraticCurveTo(348,726,341,716);c.moveTo(359,717);c.quadraticCurveTo(370,726,377,717)});
+  ellipse(281,708,13,6,'#df9186');ellipse(436,708,13,6,'#df9186');
+  line('#8d5c5f',2.5,c=>{c.moveTo(294,722);c.lineTo(258,716);c.moveTo(294,733);c.lineTo(256,740);c.moveTo(426,722);c.lineTo(463,716);c.moveTo(426,733);c.lineTo(464,740)});
+  ellipse(426,762,47,18,'#f5cf9d');ellipse(500,760,57,19,'#f4cd9e');
+  // Books, houseplants and small quiet details.
+  rounded(41,798,154,42,7,'#3b6666');rounded(47,844,174,42,7,'#dca06c');rounded(37,889,164,40,7,'#704d68');
+  g.fillStyle='#e9d4aa';g.fillRect(54,807,124,7);g.fillRect(61,853,142,7);g.fillRect(50,897,132,7);
+  ellipse(856,815,80,33,'#764955');
+  shape('#e7af89',c=>{c.moveTo(787,660);c.lineTo(925,660);c.lineTo(903,801);c.quadraticCurveTo(858,829,807,801);c.closePath()});ellipse(856,662,70,16,'#775457');
+  for(let i=0;i<7;i++){let x=856+(i-3)*16,y=645-78-R()*57;line('#527f70',7,c=>{c.moveTo(856,670);c.quadraticCurveTo(x,619,x,y)});ellipse(x+(i%2?19:-18),y+20,23,52,i%2?'#689882':'#8cad82',i%2?.63:-.65)}
+  for(let i=0;i<15;i++){let x=52+R()*900,y=950+R()*29;ellipse(x,y,4+R()*6,4,'#e8b991')}
+ }else{
+  // A separate original composition using a deep, luminous colour palette.
+  g.fillStyle=grad(0,0,0,1000,[[0,'#326a85'],[.35,'#23546e'],[.72,'#203c60'],[1,'#222c4c']]);g.fillRect(0,0,1000,1000);
+  for(let i=0;i<10;i++){let x=-350+i*170;shape(i%2?'#a9e4dd0d':'#dcf5d716',c=>{c.moveTo(x,0);c.lineTo(x+68,0);c.lineTo(x+560,830);c.lineTo(x+296,830)})}
+  for(let i=0;i<260;i++){let x=R()*1000,y=60+R()*860,r=1.1+R()*2.8;ellipse(x,y,r,r,i%5===0?'#d6efc64d':'#b2e9e42b')}
+  poly('#294057',[[0,819],[132,754],[283,789],[414,742],[579,799],[745,749],[926,778],[1000,720],[1000,1000],[0,1000]]);
+  poly('#27364f',[[0,899],[171,829],[348,875],[511,823],[696,875],[859,821],[1000,855],[1000,1000],[0,1000]]);
+  function frond(x,y,h,seed){
+   let rr=rng(seed);let color=['#437c79','#619a8d','#35676f','#75ad91'][seed%4];
+   for(let i=0;i<5;i++){let dx=(i-2)*h*.26,hh=h*(.62+rr()*.4);line(color,4+hh*.023,c=>{c.moveTo(x,y);c.bezierCurveTo(x+dx*.65,y-hh*.4,x+dx*1.4,y-hh*.76,x+dx,y-hh)});for(let j=1;j<6;j++){let t=j/6,xx=x+dx*t,yy=y-hh*t;ellipse(xx+((j%2)?-1:1)*h*.06,yy,h*.09,h*.035,color,(j%2?-1:1)*.76)}}
+  }
+  for(let i=0;i<24;i++){let x=i/23*1000+R()*35,y=890+R()*106,h=52+R()*124;frond(x,y,h,i+5)}
+  function coral(x,y,h,c){let stems=5;for(let i=0;i<stems;i++){let dx=(i-2)*h*.22;let ex=x+dx,ey=y-h*(.66+R()*.32);line(c,h*.07,cx=>{cx.moveTo(x,y);cx.bezierCurveTo(x+dx*.3,y-h*.4,ex-dx*.25,ey+h*.2,ex,ey)});for(let k=0;k<3;k++){let t=.34+k*.18,xx=x+(ex-x)*t,yy=y+(ey-y)*t;line(c,h*.044,cx=>{cx.moveTo(xx,yy);cx.quadraticCurveTo(xx+(k%2?1:-1)*h*.13,yy-h*.07,xx+(k%2?1:-1)*h*.16,yy-h*.18)})}}}
+  coral(93,907,192,'#cf7887');coral(207,963,151,'#d6a07d');coral(838,941,213,'#bc7394');coral(939,988,126,'#e8aa8b');coral(693,970,100,'#8ab9a2');
+  for(let i=0;i<65;i++){let x=R()*1000,y=929+R()*71;ellipse(x,y,3+R()*15,2+R()*6,['#5a777a','#bf9e8c','#60768b','#b7bf9a'][i%4])}
+  function jelly(x,y,h,col,glow){
+   let r=h*.38;
+   let halo=g.createRadialGradient(x,y,4,x,y,r*2.3);halo.addColorStop(0,glow+'66');halo.addColorStop(1,glow+'00');g.fillStyle=halo;g.fillRect(x-r*2.4,y-r*2.4,r*4.8,r*4.8);
+   for(let k=0;k<7;k++){let start=x+(k-3)*r*.23,end=y+h*(.87+(k%3)*.12);line(glow+'9a',Math.max(1.8,r*.035),c=>{c.moveTo(start,y+r*.37);c.bezierCurveTo(start+Math.sin(k)*r*.55,y+h*.52,start-r*.51,end-r*.35,start+Math.cos(k)*r*.44,end)})}
+   const shade=grad(x,y-r,x,y+r*.6,[[0,'#fff4d9'],[.27,glow],[1,col]]);
+   shape(shade,c=>{c.moveTo(x-r,y+r*.25);c.bezierCurveTo(x-r,y-r*.65,x-r*.45,y-r,x,y-r);c.bezierCurveTo(x+r*.45,y-r,x+r,y-r*.65,x+r,y+r*.25);c.quadraticCurveTo(x+r*.65,y+r*.6,x+r*.33,y+r*.25);c.quadraticCurveTo(x,y+r*.62,x-r*.32,y+r*.25);c.quadraticCurveTo(x-r*.67,y+r*.6,x-r,y+r*.25)});
+   for(let i=0;i<5;i++){let xx=x+(i-2)*r*.27;line('#fff2df88',Math.max(1.5,r*.025),c=>{c.moveTo(x+(i-2)*r*.18,y-r*.83);c.quadraticCurveTo(xx+(i-2)*r*.11,y-r*.37,xx,y+r*.19)})}
+   ellipse(x-r*.24,y-r*.49,r*.10,r*.20,'#fff5db7d',-.55);
+  }
+  jelly(185,278,164,'#df819f','#ffd1c4');jelly(773,277,235,'#c583b6','#e7b8ee');jelly(473,470,305,'#75bcb8','#c1edda');jelly(865,550,130,'#b983c2','#e6bbeb');jelly(99,560,115,'#df998e','#f6d2a8');
+  function fish(x,y,s,c,fin,dir=1){g.save();g.translate(x,y);g.scale(dir,1);poly(fin,[[-s*.34,0],[-s*.84,-s*.31],[-s*.74,s*.31]]);ellipse(0,0,s*.52,s*.29,c);poly(fin,[[-s*.13,-s*.20],[s*.1,-s*.43],[s*.28,-s*.18]]);ellipse(s*.25,-s*.07,s*.075,s*.075,'#29374e');ellipse(s*.27,-s*.09,s*.024,s*.024,'#fff3d2');line('#fff5df88',s*.035,z=>{z.moveTo(-s*.13,-s*.23);z.quadraticCurveTo(-s*.02,0,-s*.13,s*.23)});g.restore()}
+  for(let i=0;i<17;i++){let x=88+R()*810,y=104+R()*695,s=15+R()*31;if(i%3===0)fish(x,y,s,'#e9b978','#c97f87',1);else if(i%3===1)fish(x,y,s,'#8ec5bf','#74a3b4',-1);else fish(x,y,s,'#dda1bb','#ad7fba',1)}
+  for(let i=0;i<33;i++){let x=R()*1000,y=72+R()*820,r=3+R()*8;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.strokeStyle='#cee9dc66';g.lineWidth=1.5;g.stroke();ellipse(x-r*.32,y-r*.35,r*.17,r*.17,'#d8f1dcee')}
+ }
+ g.restore();
 }
 function initRegion(r){
  if(r.ready)return r;
@@ -340,7 +432,7 @@ function place(x,y){
  if(preparing)return;let id=regionAt(x,y);if(id<0)return;if(id!==active){activate(id,false);return}let r=regions[id];if(r.complete)return;let i=indexAt(r,x,y);if(i<0)return;focus={id,i};hintMark=null;checkMode=false;const old=r.state[i];if(old!==mode){r.history.push([i,old]);if(r.history.length>1000)r.history.shift();writeCell(r,i,mode);if(!r.complete)audioEffect(mode===L?'light':mode===D?'dark':'erase')}else{requestDraw()}
  if(!r.complete){let k=clueInfo(r,i);let guide=r.guides[i]?'　手がかり：'+(r.guides[i]===L?'明るい':'暗い'):'';msg(r.hasClue[i]?'数字 '+r.clues[i]+' ｜ 明 '+k.bright+' ｜ 未確定 '+k.unknown+' ｜ 残り明 '+k.rem+guide:'数字のないマス。周囲の数字を手がかりに塗ってね。'+guide)}
 }
-function writeCell(r,i,v){let old=r.state[i];if(old===v)return;r.state[i]=v;let delta=(v!==0?1:0)-(old!==0?1:0);r.filled+=delta;worldFilled+=delta;dirty(r);if(r.filled===r.count){let good=true;for(let j=0;j<r.count;j++)if(r.state[j]!==r.answer[j]){good=false;break}if(good){r.complete=true;completedCount++;r.history=[];focus=null;hintMark=null;checkMode=false;audioEffect('complete');showToast('✦ エリア '+(r.id+1)+' 完成！');$('#boardWrap').classList.add('flash');setTimeout(()=>$('#boardWrap').classList.remove('flash'),650);msg('おめでとう！絵が現れました。次のエリアへ進めます。');if(completedCount===regions.length)showToast('✦ 星降る谷、全マス完成！');flush()}else{checkMode=true;msg('全マスを塗りました。数字と矛盾するところを確認してね。');showToast('もう少し！数字を確認してね')}}updateStats();requestDraw()}
+function writeCell(r,i,v){let old=r.state[i];if(old===v)return;r.state[i]=v;let delta=(v!==0?1:0)-(old!==0?1:0);r.filled+=delta;worldFilled+=delta;dirty(r);if(r.filled===r.count){let good=true;for(let j=0;j<r.count;j++)if(r.state[j]!==r.answer[j]){good=false;break}if(good){r.complete=true;completedCount++;r.history=[];focus=null;hintMark=null;checkMode=false;audioEffect('complete');showToast('✦ エリア '+(r.id+1)+' 完成！');$('#boardWrap').classList.add('flash');setTimeout(()=>$('#boardWrap').classList.remove('flash'),650);msg('おめでとう！絵が現れました。次のエリアへ進めます。');if(completedCount===regions.length)showToast('✦ 作品が全部完成！');flush()}else{checkMode=true;msg('全マスを塗りました。数字と矛盾するところを確認してね。');showToast('もう少し！数字を確認してね')}}updateStats();requestDraw()}
 function undo(){let r=regions[active];if(preparing||r.complete||!r.history.length)return;let [i,v]=r.history.pop();hintMark=null;checkMode=false;focus={id:r.id,i};writeCell(r,i,v);msg('直前の操作を戻しました。');audioEffect('erase')}
 function hint(){
  let r=regions[active];if(preparing||r.complete)return;let result=findDeduction(r,r.state,true);if(!result){msg('今の塗り方から確定できる場所が見つかりません。確認ボタンで矛盾を探してね。');checkMode=true;requestDraw();return}
@@ -366,7 +458,7 @@ function drawMap(){let w=Math.round(Math.min(map.parentElement.clientWidth,map.p
  for(let ty=0;ty<T;ty++)for(let tx=0;tx<T;tx++){let r=regions[tileIds[ty*T+tx]];if(r.complete)mctx.drawImage(art,tx*TILE,ty*TILE,TILE,TILE,tx*s,ty*s,s+.3,s+.3);else{mctx.fillStyle=r.id===active?'#e8c781':r.filled?'#a18c56':'#526f68';mctx.fillRect(tx*s,ty*s,s+.4,s+.4)}}
  mctx.strokeStyle='#172b2a88';mctx.lineWidth=Math.max(.5,w/720);mctx.beginPath();for(let ty=0;ty<T;ty++)for(let tx=0;tx<T;tx++){let i=tileIds[ty*T+tx],x=tx*s,y=ty*s;if(tx===0||tileIds[ty*T+tx-1]!==i){mctx.moveTo(x,y);mctx.lineTo(x,y+s)}if(ty===0||tileIds[(ty-1)*T+tx]!==i){mctx.moveTo(x,y);mctx.lineTo(x+s,y)}}mctx.stroke();
  let r=regions[active];mctx.strokeStyle='#fff2ba';mctx.lineWidth=Math.max(1.5,w/300);mctx.beginPath();for(const [tx,ty] of r.tiles){let x=tx*s,y=ty*s;if(tx===0||tileIds[ty*T+tx-1]!==active){mctx.moveTo(x,y);mctx.lineTo(x,y+s)}if(tx===T-1||tileIds[ty*T+tx+1]!==active){mctx.moveTo(x+s,y);mctx.lineTo(x+s,y+s)}if(ty===0||tileIds[(ty-1)*T+tx]!==active){mctx.moveTo(x,y);mctx.lineTo(x+s,y)}if(ty===T-1||tileIds[(ty+1)*T+tx]!==active){mctx.moveTo(x,y+s);mctx.lineTo(x+s,y+s)}}mctx.stroke();
- $('#artSave').hidden=completedCount!==regions.length;$('#mapSummary').textContent='星降る谷　'+fmt(completedCount)+' / '+fmt(regions.length)+' エリア完成　・　'+fmt(worldFilled)+' / '+fmt(N*N)+' マス';
+ $('#artSave').hidden=completedCount!==regions.length;$('#mapSummary').textContent='完成したエリア　'+fmt(completedCount)+' / '+fmt(regions.length)+' エリア完成　・　'+fmt(worldFilled)+' / '+fmt(N*N)+' マス';
 }
 map.addEventListener('click',e=>{let b=map.getBoundingClientRect(),s=Math.min(b.width,b.height),x=e.clientX-b.left-(b.width-s)/2,y=e.clientY-b.top-(b.height-s)/2;if(x<0||y<0||x>=s||y>=s)return;let i=regionAt(Math.floor(x/s*N),Math.floor(y/s*N));if(i>=0){closeDialogs();activate(i)}});
 function closeDialogs(){document.querySelectorAll('.overlay').forEach(x=>x.hidden=true)}
@@ -374,7 +466,7 @@ function openDialog(id){closeDialogs();$(id).hidden=false;if(id==='#mapDialog')r
 function syncSettings(){$('#sound').checked=settings.sound;$('#volume').value=settings.volume;$('#volumeText').textContent=settings.volume+'%';$('#focusToggle').checked=settings.focus;$('#remainingToggle').checked=settings.remaining;$('#remaining').classList.toggle('active-text',settings.remaining);document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('primary',Number(b.dataset.size)===N))}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeDialogs));document.querySelectorAll('.overlay').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeDialogs()}));
 $('#mapOpen').onclick=()=>openDialog('#mapDialog');$('#settingsOpen').onclick=()=>openDialog('#settingsDialog');$('#helpOpen').onclick=()=>openDialog('#helpDialog');
-$('#artSave').onclick=()=>{if(completedCount!==regions.length)return;art.toBlob(blob=>{if(!blob)return;let url=URL.createObjectURL(blob),a=document.createElement('a');a.download='hoshifuru-tani-'+N+'.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)},'image/png')};$('#mapNext').onclick=()=>{closeDialogs();nextArea()};$('#next').onclick=nextArea;
+$('#artSave').onclick=()=>{if(completedCount!==regions.length)return;art.toBlob(blob=>{if(!blob)return;let url=URL.createObjectURL(blob),a=document.createElement('a');a.download='hikari-garden-'+N+'.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)},'image/png')};$('#mapNext').onclick=()=>{closeDialogs();nextArea()};$('#next').onclick=nextArea;
 $('#zoomIn').onclick=()=>zoomAt(1.25);$('#zoomOut').onclick=()=>zoomAt(.8);$('#fit').onclick=()=>{centerRegion(regions[active],true);dirty()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(Number(b.dataset.mode)));
 $('#undo').onclick=undo;$('#check').onclick=check;$('#hint').onclick=hint;
