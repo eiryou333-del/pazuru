@@ -25,26 +25,24 @@ header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-co
 <div class="bottom"><div class="paint"><button class="active" data-mode="2" aria-pressed="true"><i class="swatch s-light"></i>明るい</button><button data-mode="1" aria-pressed="false"><i class="swatch s-dark"></i>暗い</button><button data-mode="0" aria-pressed="false"><i class="swatch s-erase"></i>消す</button></div><div class="actions"><button id="undo">↶ 戻す</button><button id="hint">💡 ヒント</button><button id="remaining">数字補助</button><button id="next">次のエリア ›</button></div></div>
 </div>
 <div class="overlay" id="mapDialog" hidden><div class="dialog"><div class="dialogtop"><h2>庭の全体図</h2><button data-close>閉じる</button></div><div id="mapSummary" style="font-size:13px;color:var(--muted)"></div><div class="mapwrap"><canvas id="map" aria-label="エリア選択マップ"></canvas></div><div class="maplegend"><span><i style="background:#526f68"></i>未着手</span><span><i style="background:#a18c56"></i>途中</span><span><i style="background:#8bc3a4"></i>完成した絵</span><span><i style="background:#f2d18b"></i>現在地</span></div><p>地図をタップして好きなエリアへ移動できます。完成済みの部分は実際の絵で表示します。</p><button id="mapNext" class="primary" style="width:100%">次の未完成エリアへ</button><button id="artSave" style="width:100%;margin-top:8px" hidden>完成した作品を画像で保存</button></div></div>
-<div class="overlay" id="settingsDialog" hidden><div class="dialog"><div class="dialogtop"><h2>設定</h2><button data-close>閉じる</button></div><div class="formrow"><span>効果音</span><input type="checkbox" id="sound" checked></div><div class="formrow"><span>効果音の音量 <span id="volumeText"></span></span><input type="range" id="volume" min="0" max="100" value="35"></div><div class="formrow"><span>タップした周囲9マスを強調</span><input type="checkbox" id="focusToggle" checked></div><div class="formrow"><span>数字補助（残りの明マスを表示）</span><input type="checkbox" id="remainingToggle"></div><h3>遊び方のタイプ</h3><p>どちらも数字1つだけで解けるパズルです。タイプごとの進捗も保存します。</p><div class="sizebuttons" style="grid-template-columns:1fr 1fr"><button data-style="search"><b>探索</b>候補少なめ・不規則</button><button data-style="single"><b>一本道</b>次の候補は1個</button></div><h3>作品のサイズ</h3><p>サイズごとに違う絵が待っています。進捗はそれぞれ保存されます。</p><div class="sizebuttons"><button data-size="200"><b>4万</b>200 × 200</button><button data-size="500"><b>25万</b>500 × 500</button><button data-size="1000"><b>100万</b>1000 × 1000</button></div><h3>保存データ</h3><div class="stackbtn"><button id="backup">バックアップ</button><button id="restore">復元</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p>同じブラウザの中に自動保存されます。端末変更やブラウザのデータ消去に備えてバックアップをおすすめします。</p></div></div>
-<div class="overlay" id="helpDialog" hidden><div class="dialog"><div class="dialogtop"><h2>遊び方</h2><button data-close>閉じる</button></div><div class="helpitem"><div class="helpnum">9</div><div><b>数字は明るいマスの個数</b><br>数字自身を含む3×3のうち、同じエリアにあるマスだけを数えます。エリア外は数えません。</div></div><div class="helpitem"><div class="helpnum">0</div><div><b>確定できるところから</b><br>必要な明るいマスが全部そろったら、残りはすべて暗い。残りの明マス数が未確定マス数と同じなら、残りはすべて明るい。周囲がすべて正しく塗れた数字は薄く表示されます。</div></div><div class="helpitem"><div class="helpnum">✓</div><div><b>数字は1つずつ見ればOK</b><br>各エリアには開始用の数字が1個あります。数字同士の比較や仮置きは不要です。探索モードは次の候補が少なめで不規則。一本道モードは、1つの数字で確定できるマスを全部塗ると次の候補が1個だけになります。</div></div><div class="helpitem"><div class="helpnum">⇄</div><div><b>タップ・スワイプ・ピンチ</b><br>下のボタンで色を選択、タップで塗る。ドラッグで移動、二本指や＋−でズーム。PCでは 1：明・2：暗・3：消す、Ctrl+Z で取り消し。</div></div><div class="helpitem"><div class="helpnum">✧</div><div><b>完成したエリアから絵が見える</b><br>全マスが正解になるとエリアの絵が現れます。時間制限やペナルティはありません。</div></div><button class="primary" data-close style="width:100%">遊ぶ</button></div></div>
+<div class="overlay" id="settingsDialog" hidden><div class="dialog"><div class="dialogtop"><h2>設定</h2><button data-close>閉じる</button></div><div class="formrow"><span>効果音</span><input type="checkbox" id="sound" checked></div><div class="formrow"><span>効果音の音量 <span id="volumeText"></span></span><input type="range" id="volume" min="0" max="100" value="35"></div><div class="formrow"><span>タップした周囲9マスを強調</span><input type="checkbox" id="focusToggle" checked></div><div class="formrow"><span>数字補助（残りの明マスを表示）</span><input type="checkbox" id="remainingToggle"></div><h3>作品のサイズ</h3><p>サイズごとに違う絵が待っています。進捗はそれぞれ保存されます。</p><div class="sizebuttons"><button data-size="200"><b>4万</b>200 × 200</button><button data-size="500"><b>25万</b>500 × 500</button><button data-size="1000"><b>100万</b>1000 × 1000</button></div><h3>保存データ</h3><div class="stackbtn"><button id="backup">バックアップ</button><button id="restore">復元</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p>同じブラウザの中に自動保存されます。端末変更やブラウザのデータ消去に備えてバックアップをおすすめします。</p></div></div>
+<div class="overlay" id="helpDialog" hidden><div class="dialog"><div class="dialogtop"><h2>遊び方</h2><button data-close>閉じる</button></div><div class="helpitem"><div class="helpnum">9</div><div><b>数字は明るいマスの個数</b><br>数字自身を含む3×3のうち、同じエリアにあるマスだけを数えます。エリア外は数えません。</div></div><div class="helpitem"><div class="helpnum">0</div><div><b>確定できるところから</b><br>必要な明るいマスが全部そろったら、残りはすべて暗い。残りの明マス数が未確定マス数と同じなら、残りはすべて明るい。周囲がすべて正しく塗れた数字は薄く表示されます。</div></div><div class="helpitem"><div class="helpnum">✓</div><div><b>数字は1つずつ見ればOK</b><br>各エリアには開始用の数字が1個あります。数字同士の比較や仮置きは不要です。近くに確定できる数字がなくなったら、少し離れた未完成部分や残った小さなマスを探しましょう。</div></div><div class="helpitem"><div class="helpnum">⇄</div><div><b>タップ・スワイプ・ピンチ</b><br>下のボタンで色を選択、タップで塗る。ドラッグで移動、二本指や＋−でズーム。PCでは 1：明・2：暗・3：消す、Ctrl+Z で取り消し。</div></div><div class="helpitem"><div class="helpnum">✧</div><div><b>完成したエリアから絵が見える</b><br>全マスが正解になるとエリアの絵が現れます。時間制限やペナルティはありません。</div></div><button class="primary" data-close style="width:100%">遊ぶ</button></div></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), board=$('#board'), ctx=board.getContext('2d',{alpha:false}), wrap=$('#boardWrap');
-const PREFIX='hikari-garden-v5:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
+const PREFIX='hikari-garden-v6:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
 const fmt=n=>n.toLocaleString('ja-JP'), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function mix(n){n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0}
 function hash(x,y,z=0){return mix(Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z+53,83492791))/4294967296}
 function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 function stored(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
-let previousSettings={};for(const version of [1,2,3,4])previousSettings=stored('hikari-garden-v'+version+':settings',previousSettings);
-let settings=Object.assign({size:1000,style:'search',sound:true,volume:35,focus:true,remaining:false},stored(META,previousSettings));
+let previousSettings={};for(const version of [1,2,3,4,5])previousSettings=stored('hikari-garden-v'+version+':settings',previousSettings);
+let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,previousSettings));
 if(![200,500,1000].includes(settings.size))settings.size=1000;
-if(!['search','single'].includes(settings.style))settings.style='search';
-let worldStyle=settings.style;
 let N=1000,T=100, tileIds,regions=[],art,bits,artData,active=0,worldFilled=0,completedCount=0,mode=L,focus=null,hintMark=null,checkMode=false,toastTimer,saveTimer,lastDirty=new Set(),saveProblem=false;
 let scale=26,camX=0,camY=0,W=0,H=0,DPR=1,raf=0,started=false;
 let meta={},preparing=false,generationToken=0;
-function key(s){return PREFIX+worldStyle+':'+N+':'+s}
+function key(s){return PREFIX+N+':'+s}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){saveProblem=true;return false}}
 function showToast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 function msg(s){$('#message').textContent=s}
@@ -228,90 +226,133 @@ function directProof(r,mask){
  }
  return {solved:filled===n,used,filled,steps};
 }
-// Verify the stronger condition independently from the construction.
-// After each whole clue is resolved, exactly one displayed clue may
-// have an immediate single-clue deduction. No solution values are used.
-function verifySinglePath(r,mask){
- const n=r.count,state=new Uint8Array(n),unknown=new Uint8Array(n),remaining=new Int8Array(r.clues),ready=new Set();
- function refresh(i){
-  if(!mask[i])return;
-  if(remaining[i]<0||remaining[i]>unknown[i])throw Error('数字の整合性検証に失敗');
-  if(unknown[i]&&(remaining[i]===0||remaining[i]===unknown[i]))ready.add(i);else ready.delete(i);
- }
- for(let i=0;i<n;i++)unknown[i]=r.neighbors[i].length;
+// Measure how often a player following the nearest available clue must
+// leave the current area, and how often tiny unresolved pockets remain.
+// All moves are single-clue deductions. No answer is consulted to choose a move.
+function measureSearch(r,mask){
+ const n=r.count,ns=r.neighbors,state=new Uint8Array(n),unknown=new Uint8Array(n),remaining=new Int8Array(r.clues),ready=new Set;
+ let filled=0,steps=0,last=-1,jumps=0,longJumps=0,distanceSum=0,holes=0,choices=0,peak=0;
+ function refresh(i){if(!mask[i])return;if(remaining[i]<0||remaining[i]>unknown[i])throw Error('数字に矛盾');if(unknown[i]&&(remaining[i]===0||remaining[i]===unknown[i]))ready.add(i);else ready.delete(i)}
+ for(let i=0;i<n;i++)unknown[i]=ns[i].length;
  for(let i=0;i<n;i++)refresh(i);
- let filled=0,steps=0;
  while(filled<n){
-  if(ready.size!==1)throw Error('次の確定箇所が1個ではありません');
-  const i=ready.values().next().value,value=remaining[i]===0?D:L;
-  const cells=r.neighbors[i].filter(j=>!state[j]);
-  for(const j of cells){
-   state[j]=value;filled++;
-   for(const k of r.neighbors[j])if(mask[k]){unknown[k]--;if(value===L)remaining[k]--;refresh(k)}
-  }
-  steps++;
+  if(!ready.size)return {solved:false};
+  choices+=ready.size;peak=Math.max(peak,ready.size);
+  let best=-1,dist=Infinity;
+  for(const i of ready){let d=last<0?0:Math.abs(r.xs[i]-r.xs[last])+Math.abs(r.ys[i]-r.ys[last]);if(d<dist||(d===dist&&(best<0||unknown[i]>unknown[best]))){dist=d;best=i}}
+  if(last>=0){distanceSum+=dist;if(dist>=5)jumps++;if(dist>=9)longJumps++}
+  const cells=ns[best].filter(j=>!state[j]),value=remaining[best]===0?D:L;
+  if(cells.length<=2&&cells.every(j=>ns[j].filter(k=>!state[k]).length<=2))holes++;
+  for(const j of cells){state[j]=value;filled++;for(const k of ns[j])if(mask[k]){unknown[k]--;if(value===L)remaining[k]--;refresh(k)}}
+  last=best;steps++;
  }
- if(ready.size||state.some((v,i)=>v!==r.answer[i]))throw Error('一本道の最終検証に失敗しました');
- return {solved:true,steps,filled,oneChoice:true};
+ if(state.some((v,i)=>v!==r.answer[i]))throw Error('解答の検証に失敗');
+ const jumpRate=jumps/Math.max(1,steps-1),longRate=longJumps/Math.max(1,steps-1),holeRate=holes/steps,meanDistance=distanceSum/Math.max(1,steps-1),meanChoices=choices/steps;
+ return {solved:true,steps,jumps,longJumps,jumpRate,longRate,holes,holeRate,meanDistance,meanChoices,peak,score:jumpRate*19+longRate*9+holeRate*5+Math.min(meanDistance,7)*.22-Math.max(0,meanChoices-7)*.075};
 }
-// Build the answer in the order a player can discover it. Each selected
-// clue assigns ALL of its not-yet-assigned cells the same value, so that
-// after its predecessors are known, that clue alone determines them.
-// Finally derive the numbers from the answer and verify them from blank.
-function generateDirectPuzzle(r){
- if(worldStyle==='single')generateSinglePathPuzzle(r);else generateSearchPuzzle(r);
-}
-function generateSearchPuzzle(r){
+// Build a branching puzzle, keeping scattered small pockets out of the
+// main development until the surrounding territory has been assigned.
+function makeBranchCandidate(r,variant){
  const n=r.count,ns=r.neighbors,answer=new Uint8Array(n),mask=new Uint8Array(n);
- const open=new Uint8Array(n),priority=new Float32Array(n),random=rng(3571729+N*997+r.id*8191);
- const newest=new Int32Array(n).fill(-1),lastColor=new Uint8Array(n),knownBright=new Uint8Array(n);
+ const random=rng(7812037+N*997+r.id*8191+variant*918713),open=new Uint8Array(n),knownBright=new Uint8Array(n);
+ const latest=new Int32Array(n).fill(-1),lastColor=new Uint8Array(n),reserve=new Uint8Array(n),blocked=new Uint8Array(n),reservedOpen=new Uint8Array(n),priority=new Float32Array(n);
  for(let i=0;i<n;i++){open[i]=ns[i].length;priority[i]=random()}
- let filled=0,phase=0;
- function assignGroup(i){
-  if(!open[i])return;
-  // With each new group, an already assigned cell from the most recent
-  // adjoining group has the opposite colour. That creates a real
-  // dependency on a preceding single-clue deduction.
-  let value=newest[i]>=0?(lastColor[i]===L?D:L):(random()<.5?L:D);
+ const [tx,ty]=r.tiles[0],sx=tx*TILE+3+Math.floor(random()*4),sy=ty*TILE+3+Math.floor(random()*4),seed=indexAt(r,sx,sy);
+ // Space small deferred pockets apart. A portion are pairs rather than
+ // single cells; the windows used to reach them can differ.
+ let order=Array.from({length:n},(_,i)=>i);
+ for(let i=n-1;i>0;i--){let j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ const spacing=variant===1?3:2;let reserved=0,target=Math.floor(n*(spacing===3?.11:.14));
+ function protect(i){if(reserve[i])return;reserve[i]=1;reserved++;let x=r.xs[i],y=r.ys[i];for(let yy=y-spacing;yy<=y+spacing;yy++)for(let xx=x-spacing;xx<=x+spacing;xx++){let j=indexAt(r,xx,yy);if(j>=0)blocked[j]=1}}
+ for(const i of order){
+  if(reserved>=target)break;
+  if(blocked[i]||ns[i].length!==9||Math.max(Math.abs(r.xs[i]-sx),Math.abs(r.ys[i]-sy))<4)continue;
+  protect(i);
+  if(random()<(spacing===3?.58:.46)&&reserved<target){let near=ns[i].filter(j=>j!==i&&!reserve[j]&&ns[j].length===9&&Math.abs(r.xs[i]-r.xs[j])+Math.abs(r.ys[i]-r.ys[j])===1&&Math.max(Math.abs(r.xs[j]-sx),Math.abs(r.ys[j]-sy))>=4);if(near.length)protect(near[Math.floor(random()*near.length)])}
+ }
+ const initialReserved=reserved;for(let i=0;i<n;i++)for(const j of ns[i])reservedOpen[i]+=reserve[j];
+ let filled=0,phase=0,last=-1,burst=0;
+ function assign(i){
+  let u=open[i],known=ns[i].length-u,bright=knownBright[i],value;
+  if(!known)value=random()<.5?L:D;
+  else if(bright===0)value=L;
+  else if(bright===known)value=D;
+  else{
+   // Mixed known cells permit either colour. Prefer middle clues without
+   // following a predictable light/dark alternation.
+   let lightIfL=bright+u,lightIfD=bright,midL=Math.min(lightIfL,ns[i].length-lightIfL),midD=Math.min(lightIfD,ns[i].length-lightIfD);
+   let p=midL===midD?.5:midL>midD?.68:.32;
+   if(random()<.31)value=lastColor[i]===L?D:L;
+   else value=random()<p?L:D;
+  }
   mask[i]=1;
   for(const j of ns[i])if(!answer[j]){
+   let wasReserved=reserve[j];if(wasReserved){reserve[j]=0;reserved--}
    answer[j]=value;filled++;
-   for(const k of ns[j]){
-    open[k]--;newest[k]=phase;lastColor[k]=value;
-    if(value===L)knownBright[k]++;
-   }
+   for(const k of ns[j]){open[k]--;if(wasReserved)reservedOpen[k]--;latest[k]=phase;lastColor[k]=value;if(value===L)knownBright[k]++}
   }
-  phase++;
+  phase++;last=i;
  }
- // A single starting window, located in the first tile of the region.
- const seedCount=1;
- const [tx,ty]=r.tiles[0],x=tx*TILE+3+Math.floor(random()*4),y=ty*TILE+3+Math.floor(random()*4);
- assignGroup(indexAt(r,x,y));
- const sizeMerit=[-50,-2,5.4,6.5,4.3,1.5,-1,-3,-5,-7];
+ assign(seed);
+ const gain=[-50,-2,4.1,5.8,6,4.4,2.1,.5,-2,-4];
+ let retained=0;
+ // Alternate short local runs with a deliberate switch to a distant or
+ // older branch, rather than favouring the immediately previous clue.
+ while(n-filled>reserved){
+  let best=-1,score=-Infinity,foundSafe=false;
+  const switchBranch=burst<=0;
+  for(let i=0;i<n;i++){
+   let u=open[i],need=u-reservedOpen[i];if(!need||latest[i]<0)continue;
+   const safe=reservedOpen[i]===0;
+   if(foundSafe&&!safe)continue;
+   if(safe&&!foundSafe){foundSafe=true;best=-1;score=-Infinity}
+   const dist=Math.abs(r.xs[i]-r.xs[last])+Math.abs(r.ys[i]-r.ys[last]),age=phase-1-latest[i];
+   let spatial=switchBranch?Math.min(dist,22)*.40+Math.min(age,25)*.055:Math.max(0,6-dist)*.32+(age<=2?.8:0);
+   // Stopping the local run regularly leaves other paths open and
+   // ensures a player cannot simply follow one monotonous chain.
+   let merit=gain[u]+spatial+priority[i]*2.7-reservedOpen[i]*4.5;
+   if(merit>score){score=merit;best=i}
+  }
+  if(best<0){for(let i=0;i<n;i++)if(open[i]&&latest[i]>=0&&(best<0||open[i]<open[best]))best=i}
+  if(best<0)throw Error('探索エリアの生成が中断されました');
+  assign(best);if(switchBranch)burst=1+Math.floor(random()*4);else burst--;
+ }
+ retained=reserved;
+ // Finish the scattered pockets separately. Select windows revealing
+ // one or two of their cells, rather than consuming all nearby holes at once.
  while(filled<n){
   let best=-1,score=-Infinity;
   for(let i=0;i<n;i++){
-   let u=open[i];if(!u||newest[i]<0)continue;
-   let age=phase-1-newest[i],recent=age===0?6.1:age<=2?3.3:age<=5?1.2:0;
-   const light=lastColor[i]===D?knownBright[i]+u:knownBright[i];
-   const middle=light>=2&&light<=ns[i].length-2?1.3:0;
-   // Prefer a small, connected step, usually two or three cells.
-   // Avoid excessive singleton clues while keeping the available frontier narrow.
-   let merit=sizeMerit[u]+recent+middle+priority[i]*2.1;
+   let u=open[i];if(!u||latest[i]<0)continue;
+   let dist=Math.abs(r.xs[i]-r.xs[last])+Math.abs(r.ys[i]-r.ys[last]);
+   const single=u===1?6:u===2?4:-u,merit=single+Math.min(dist,25)*.14+priority[i]*2;
    if(merit>score){score=merit;best=i}
   }
-  if(best<0)throw Error('問題生成が中断されました');
-  assignGroup(best);
+  if(best<0)throw Error('未確定マスが残りました');assign(best);
  }
  r.answer=answer;r.clues=new Uint8Array(n);
  for(let i=0;i<n;i++)r.clues[i]=ns[i].reduce((sum,j)=>sum+(answer[j]===L?1:0),0);
- const initial=directProof(r,mask);
- if(!initial.solved)throw Error('数字1個の解法のみでは解けません');
- let best=initial.used;
- r.originalClueCount=mask.reduce((a,b)=>a+b,0);
- // Each redundant clue is removed and the remaining puzzle tested again.
- // A clue that cannot be removed will remain essential after later removals.
- let order=[];for(let i=0;i<n;i++)if(best[i])order.push(i);
+ const proof=directProof(r,mask);if(!proof.solved)throw Error('単一数字で解ける問題の生成に失敗しました');
+ const metrics=measureSearch(r,proof.used);
+ if(!metrics.solved)throw Error('探索検証に失敗しました');
+ return {answer:r.answer,clues:r.clues,mask:proof.used,metrics,retained,initialReserved};
+}
+function generateDirectPuzzle(r){
+ const n=r.count,ns=r.neighbors;
+ // Select a puzzle based on actual single-clue play, not solely on its
+ // appearance or the number of displayed clues.
+ let chosen=null;
+ for(let variant=0;variant<3;variant++){
+  let c=makeBranchCandidate(r,variant);
+  const score=c.metrics.score+c.retained/n*3;
+  if(!chosen||score>chosen.score)chosen={...c,score};
+ }
+ r.answer=chosen.answer;r.clues=chosen.clues;
+ let best=chosen.mask;
+ r.originalClueCount=best.reduce((a,b)=>a+b,0);
+ // Remove individually redundant numbers while retaining only
+ // single-clue solvability. Removing numbers cannot introduce a new move.
+ const random=rng(55371+N*13+r.id*1289),order=[];for(let i=0;i<n;i++)if(best[i])order.push(i);
  for(let i=order.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  function coverOf(m){let c=new Uint8Array(n);for(let i=0;i<n;i++)if(m[i])for(const j of ns[i])c[j]++;return c}
  let cover=coverOf(best);
@@ -321,100 +362,11 @@ function generateSearchPuzzle(r){
   const result=directProof(r,next);
   if(result.solved){best=result.used;cover=coverOf(best)}
  }
- const proof=directProof(r,best);
- if(!proof.solved||proof.filled!==n)throw Error('最終検証に失敗しました');
+ const proof=directProof(r,best);if(!proof.solved||proof.filled!==n)throw Error('最終検証に失敗しました');
+ const metrics=measureSearch(r,best);if(!metrics.solved)throw Error('探索検証に失敗しました');
  let extremes=0;for(let i=0;i<n;i++)if(best[i]&&(r.clues[i]===0||r.clues[i]===ns[i].length))extremes++;
- if(extremes<1||extremes>seedCount)throw Error('開始用の数字の個数が想定外です');
- r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.startClueCount=extremes;r.verified=true;
-}
-function generateSinglePathPuzzle(r){
- const n=r.count,ns=r.neighbors,answer=new Uint8Array(n),mask=new Uint8Array(n);
- const open=new Uint8Array(n),priority=new Float32Array(n),random=rng(57391729+N*997+r.id*8191);
- const newest=new Int32Array(n).fill(-1),lastColor=new Uint8Array(n),knownBright=new Uint8Array(n);
- for(let i=0;i<n;i++){open[i]=ns[i].length;priority[i]=random()}
- let filled=0,phase=0;
- function assignGroup(i){
-  if(!open[i])return;
-  // With each new group, an already assigned cell from the most recent
-  // adjoining group has the opposite colour. That creates a real
-  // dependency on a preceding single-clue deduction.
-  let value=newest[i]>=0?(lastColor[i]===L?D:L):(random()<.5?L:D);
-  mask[i]=1;
-  for(const j of ns[i])if(!answer[j]){
-   answer[j]=value;filled++;
-   for(const k of ns[j]){
-    open[k]--;newest[k]=phase;lastColor[k]=value;
-    if(value===L)knownBright[k]++;
-   }
-  }
-  phase++;
- }
- // Find the straight side of this connected, stair-step region.
- // Traversing in this coordinate system lets consecutive sweeps meet
- // even where the region gets wider or narrower between tile rows.
- function sweepGeometry(){
-  for(const swap of [false,true])for(const mirror of [false,true]){
-   const uMin=swap?r.minY:r.minX,uMax=swap?r.maxY:r.maxX,vMin=swap?r.minX:r.minY,vMax=swap?r.maxX:r.maxY;
-   function idx(u,v){let raw=mirror?uMax+uMin-u:u;return swap?indexAt(r,v,raw):indexAt(r,raw,v)}
-   let rights=[],ok=true;
-   for(let v=vMin;v<=vMax&&ok;v++){
-    let right=uMin-1,gap=false;
-    for(let u=uMin;u<=uMax;u++){
-     if(idx(u,v)>=0){if(gap){ok=false;break}right=u}else gap=true;
-    }
-    if(right<uMin+2)ok=false;
-    rights.push(right);
-   }
-   if(!ok||(vMax-vMin+1)%TILE)continue;
-   for(let i=0;i<rights.length;i++)if(rights[i]!==rights[Math.floor(i/TILE)*TILE])ok=false;
-   if(ok)return {idx,uMin,uMax,vMin,vMax,rights};
-  }
-  return null;
- }
- const seedCount=1;
- const geo=sweepGeometry();
- if(!geo)throw Error('エリアの形状を検証できませんでした');
- const {idx,uMin,vMin,vMax,rights}=geo;
- const blocks=(vMax-vMin+1)/TILE;
- let direction=1,prevV=null;
- // Randomize the 1- and 2-cell advances while requiring each complete
- // tile strip to finish on the fixed side, ready for the next strip.
- for(let block=0;block<blocks;block++){
-  const first=block===0,last=block===blocks-1,start=vMin+block*TILE;
-  const offset=first?1:0,steps=last?4:5,distance=8-offset;
-  let increments=Array(steps).fill(1);
-  let extra=distance-steps;for(let k=0;k<extra;k++)increments[k]=2;
-  for(let k=increments.length-1;k>0;k--){let j=Math.floor(random()*(k+1));[increments[k],increments[j]]=[increments[j],increments[k]]}
-  let ys=[start+offset];for(const d of increments)ys.push(ys[ys.length-1]+d);
-  const lo=uMin+1,hi=rights[block*TILE]-1;
-  for(const v of ys){
-   const newRows=prevV===null?3:v-prevV;
-   let u=direction>0?lo:hi,end=direction>0?hi:lo;
-   while(true){
-    const i=idx(u,v);
-    if(i<0||!open[i])throw Error('一本道の生成に失敗しました');
-    if(phase>0&&newest[i]!==phase-1)throw Error('直前の数字への依存がありません');
-    assignGroup(i);
-    if(u===end)break;
-    // Two-cell advances when only one new row remains; in two-row
-    // sweeps intersperse single and double advances for variety.
-    let stride=newRows===1?(random()<.88?2:1):newRows===2?(random()<.41?2:1):1;
-    u+=direction*Math.min(stride,Math.abs(end-u));
-   }
-   direction=-direction;prevV=v;
-  }
- }
- if(filled!==n)throw Error('全マスを生成できませんでした');
- r.answer=answer;r.clues=new Uint8Array(n);
- for(let i=0;i<n;i++)r.clues[i]=ns[i].reduce((sum,j)=>sum+(answer[j]===L?1:0),0);
- const proof=verifySinglePath(r,mask);
- r.originalClueCount=mask.reduce((a,b)=>a+b,0);
- // With precisely one action available at each complete clue, removing
- // any used clue would stop that path. No extra numeric clues are kept.
- if(proof.steps!==r.originalClueCount)throw Error('不要な数字が含まれています');
- let extremes=0;for(let i=0;i<n;i++)if(mask[i]&&(r.clues[i]===0||r.clues[i]===ns[i].length))extremes++;
- if(extremes!==seedCount)throw Error('開始用の数字の個数が想定外です');
- r.hasClue=mask;r.sparseClueCount=r.originalClueCount;r.startClueCount=extremes;r.singleChoiceVerified=true;r.verified=true;
+ if(extremes!==1)throw Error('開始用の数字の個数が想定外です');
+ r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.startClueCount=extremes;r.searchMetrics=metrics;r.retainedPockets=chosen.retained;r.verified=true;
 }
 function findDeduction(r,state){
  let first=null,visible=null;
@@ -434,14 +386,14 @@ function findDeduction(r,state){
  }
  return visible||first;
 }
-function loadWorld(size,style=worldStyle){
- if(started)flush();worldStyle=style==='single'?'single':'search';settings.style=worldStyle;generationToken++;preparing=false;$('#preparing').hidden=true;N=size;settings.size=size;saveSettings();makeRegions();loadArt();meta=stored(key('meta'),{});worldFilled=0;completedCount=0;lastDirty.clear();
+function loadWorld(size){
+ if(started)flush();generationToken++;preparing=false;$('#preparing').hidden=true;N=size;settings.size=size;saveSettings();makeRegions();loadArt();meta=stored(key('meta'),{});worldFilled=0;completedCount=0;lastDirty.clear();
  for(const r of regions){let s=null;try{s=localStorage.getItem(key('r'+r.id))}catch{}if(s==='!'){r.complete=true;r.filled=r.count;completedCount++}else if(s&&s.length===r.count&&/^[012]+$/.test(s)){r.saved=s;r.filled=s.replace(/0/g,'').length}worldFilled+=r.filled}
  active=clamp(Number(meta.active)||0,0,regions.length-1);if(!regions[active].complete){initRegion(regions[active])}
  focus=null;hintMark=null;checkMode=false;started=true;resize();if(meta.camera&&Number.isFinite(meta.camera.x)&&Number.isFinite(meta.camera.y)&&Number.isFinite(meta.camera.s)){scale=clamp(meta.camera.s,5,72);camX=meta.camera.x;camY=meta.camera.y;clampCam()}else centerRegion(regions[active],false);
  updateStats();requestDraw();syncSettings();updateUndo();msg('数字は、自分を含む周囲9マスの明るいマスの数。');
 }
-function updateStats(){let r=regions[active];$('#areaLabel').textContent='エリア '+(active+1);$('#areaCount').textContent=fmt(r.filled)+' / '+fmt(r.count);$('#areaBar').style.width=100*r.filled/r.count+'%';$('#worldSize').textContent='('+fmt(N*N)+'マス)';let p=worldFilled/(N*N)*100;$('#worldCount').textContent=p.toFixed(p<1?3:2)+'%';$('#worldBar').style.width=p+'%';$('#areaPill').textContent=r.complete?'✦ エリア '+(r.id+1)+'　完成！':'エリア '+(r.id+1)+' / '+fmt(regions.length)+'　'+(worldStyle==='single'?'一本道':'探索');$('#hint').disabled=r.complete||preparing;$('#check').disabled=r.complete||preparing;updateUndo()}
+function updateStats(){let r=regions[active];$('#areaLabel').textContent='エリア '+(active+1);$('#areaCount').textContent=fmt(r.filled)+' / '+fmt(r.count);$('#areaBar').style.width=100*r.filled/r.count+'%';$('#worldSize').textContent='('+fmt(N*N)+'マス)';let p=worldFilled/(N*N)*100;$('#worldCount').textContent=p.toFixed(p<1?3:2)+'%';$('#worldBar').style.width=p+'%';$('#areaPill').textContent=r.complete?'✦ エリア '+(r.id+1)+'　完成！':'エリア '+(r.id+1)+' / '+fmt(regions.length);$('#hint').disabled=r.complete||preparing;$('#check').disabled=r.complete||preparing;updateUndo()}
 function updateUndo(){$('#undo').disabled=!regions[active]?.history.length||regions[active]?.complete||preparing}
 function setMode(v){mode=v;document.querySelectorAll('[data-mode]').forEach(b=>{let active=Number(b.dataset.mode)===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))})}
 function releaseRegion(r){if(!r?.ready)return;if(!r.complete&&r.state){r.saved=encode(r.state);saveRegion(r)}r.ready=false;for(const k of ['index','xs','ys','answer','clues','hasClue','neighbors','state'])delete r[k]}
@@ -537,7 +489,7 @@ function drawMap(){let w=Math.round(Math.min(map.parentElement.clientWidth,map.p
 map.addEventListener('click',e=>{let b=map.getBoundingClientRect(),s=Math.min(b.width,b.height),x=e.clientX-b.left-(b.width-s)/2,y=e.clientY-b.top-(b.height-s)/2;if(x<0||y<0||x>=s||y>=s)return;let i=regionAt(Math.floor(x/s*N),Math.floor(y/s*N));if(i>=0){closeDialogs();activate(i)}});
 function closeDialogs(){document.querySelectorAll('.overlay').forEach(x=>x.hidden=true)}
 function openDialog(id){closeDialogs();$(id).hidden=false;if(id==='#mapDialog')requestAnimationFrame(drawMap);if(id==='#settingsDialog')syncSettings()}
-function syncSettings(){$('#sound').checked=settings.sound;$('#volume').value=settings.volume;$('#volumeText').textContent=settings.volume+'%';$('#focusToggle').checked=settings.focus;$('#remainingToggle').checked=settings.remaining;$('#remaining').classList.toggle('active-text',settings.remaining);document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('primary',Number(b.dataset.size)===N));document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('primary',b.dataset.style===worldStyle))}
+function syncSettings(){$('#sound').checked=settings.sound;$('#volume').value=settings.volume;$('#volumeText').textContent=settings.volume+'%';$('#focusToggle').checked=settings.focus;$('#remainingToggle').checked=settings.remaining;$('#remaining').classList.toggle('active-text',settings.remaining);document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('primary',Number(b.dataset.size)===N))}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeDialogs));document.querySelectorAll('.overlay').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeDialogs()}));
 $('#mapOpen').onclick=()=>openDialog('#mapDialog');$('#settingsOpen').onclick=()=>openDialog('#settingsDialog');$('#helpOpen').onclick=()=>openDialog('#helpDialog');
 $('#artSave').onclick=()=>{if(completedCount!==regions.length)return;art.toBlob(blob=>{if(!blob)return;let url=URL.createObjectURL(blob),a=document.createElement('a');a.download='hikari-garden-'+N+'.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)},'image/png')};$('#mapNext').onclick=()=>{closeDialogs();nextArea()};$('#next').onclick=nextArea;
@@ -547,10 +499,9 @@ $('#undo').onclick=undo;$('#check').onclick=check;$('#hint').onclick=hint;
 function toggleRemaining(v){settings.remaining=v;syncSettings();saveSettings();requestDraw();showToast(v?'数字補助：残りの明るいマスを表示':'数字補助：元の数字を表示')}
 $('#remaining').onclick=()=>toggleRemaining(!settings.remaining);$('#remainingToggle').onchange=e=>toggleRemaining(e.target.checked);
 $('#sound').onchange=e=>{settings.sound=e.target.checked;saveSettings();if(settings.sound)audioEffect('light')};$('#volume').oninput=e=>{settings.volume=Number(e.target.value);$('#volumeText').textContent=settings.volume+'%';saveSettings()};$('#volume').onchange=()=>audioEffect('light');$('#focusToggle').onchange=e=>{settings.focus=e.target.checked;saveSettings();requestDraw()};
-document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{let style=b.dataset.style;if(style===worldStyle)return;closeDialogs();loadWorld(N,style);showToast(style==='single'?'一本道モードを開きました':'探索モードを開きました')});
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{let size=Number(b.dataset.size);if(size===N)return;closeDialogs();loadWorld(size);showToast(fmt(size*size)+' マスの庭を開きました')});
-$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v5',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-save-v5.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
-$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format==='hikari-garden-v1'||b.format==='hikari-garden-v2'||b.format==='hikari-garden-v3'||b.format==='hikari-garden-v4'){showToast('旧版のセーブは新しい問題に引き継げません');return}if(b.format!=='hikari-garden-v5'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v5:(settings|(search|single):(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,style:'search',sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size,settings.style);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
+$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v6',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-save-v6.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
+$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format==='hikari-garden-v1'||b.format==='hikari-garden-v2'||b.format==='hikari-garden-v3'||b.format==='hikari-garden-v4'||b.format==='hikari-garden-v5'){showToast('旧版のセーブは新しい問題に引き継げません');return}if(b.format!=='hikari-garden-v6'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v6:(settings|(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
 window.addEventListener('keydown',e=>{if(document.querySelector('.overlay:not([hidden])')){if(e.key==='Escape')closeDialogs();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='1')setMode(L);if(e.key==='2')setMode(D);if(e.key==='3')setMode(U);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}if(e.key==='+'||e.key==='=')zoomAt(1.2);if(e.key==='-')zoomAt(.83);if(e.key.toLowerCase()==='m')openDialog('#mapDialog');if(e.key.startsWith('Arrow')){e.preventDefault();let d=4;if(e.key==='ArrowLeft')camX-=d;if(e.key==='ArrowRight')camX+=d;if(e.key==='ArrowUp')camY-=d;if(e.key==='ArrowDown')camY+=d;clampCam();dirty();requestDraw()}});
 loadWorld(settings.size);
 </script>
