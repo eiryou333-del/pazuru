@@ -26,17 +26,17 @@ header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-co
 </div>
 <div class="overlay" id="mapDialog" hidden><div class="dialog"><div class="dialogtop"><h2>庭の全体図</h2><button data-close>閉じる</button></div><div id="mapSummary" style="font-size:13px;color:var(--muted)"></div><div class="mapwrap"><canvas id="map" aria-label="エリア選択マップ"></canvas></div><div class="maplegend"><span><i style="background:#526f68"></i>未着手</span><span><i style="background:#a18c56"></i>途中</span><span><i style="background:#8bc3a4"></i>完成した絵</span><span><i style="background:#f2d18b"></i>現在地</span></div><p>地図をタップして好きなエリアへ移動できます。完成済みの部分は実際の絵で表示します。</p><button id="mapNext" class="primary" style="width:100%">次の未完成エリアへ</button><button id="artSave" style="width:100%;margin-top:8px" hidden>完成した作品を画像で保存</button></div></div>
 <div class="overlay" id="settingsDialog" hidden><div class="dialog"><div class="dialogtop"><h2>設定</h2><button data-close>閉じる</button></div><div class="formrow"><span>効果音</span><input type="checkbox" id="sound" checked></div><div class="formrow"><span>効果音の音量 <span id="volumeText"></span></span><input type="range" id="volume" min="0" max="100" value="35"></div><div class="formrow"><span>タップした周囲9マスを強調</span><input type="checkbox" id="focusToggle" checked></div><div class="formrow"><span>数字補助（残りの明マスを表示）</span><input type="checkbox" id="remainingToggle"></div><h3>作品のサイズ</h3><p>サイズごとに違う絵が待っています。進捗はそれぞれ保存されます。</p><div class="sizebuttons"><button data-size="200"><b>4万</b>200 × 200</button><button data-size="500"><b>25万</b>500 × 500</button><button data-size="1000"><b>100万</b>1000 × 1000</button></div><h3>保存データ</h3><div class="stackbtn"><button id="backup">バックアップ</button><button id="restore">復元</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p>同じブラウザの中に自動保存されます。端末変更やブラウザのデータ消去に備えてバックアップをおすすめします。</p></div></div>
-<div class="overlay" id="helpDialog" hidden><div class="dialog"><div class="dialogtop"><h2>遊び方</h2><button data-close>閉じる</button></div><div class="helpitem"><div class="helpnum">9</div><div><b>数字は明るいマスの個数</b><br>数字自身を含む3×3のうち、同じエリアにあるマスだけを数えます。エリア外は数えません。</div></div><div class="helpitem"><div class="helpnum">0</div><div><b>確定できるところから</b><br>0なら対象はすべて暗い。残りの明マス数が未確定マスと同じなら、残りはすべて明るい。隣り合う数字の差でも確定できます。周囲のマスがすべて正しく塗れた数字は薄く表示されます。</div></div><div class="helpitem"><div class="helpnum">☀</div><div><b>小さな手がかり</b><br>太陽は明、月は暗と確定している手がかり。論理で解けるよう必要に応じて置いてあります。手がかりも自分でタップして塗ります。</div></div><div class="helpitem"><div class="helpnum">⇄</div><div><b>タップ・スワイプ・ピンチ</b><br>下のボタンで色を選択、タップで塗る。ドラッグで移動、二本指や＋−でズーム。PCでは 1：明・2：暗・3：消す、Ctrl+Z で取り消し。</div></div><div class="helpitem"><div class="helpnum">✧</div><div><b>完成したエリアから絵が見える</b><br>全マスが正解になるとエリアの絵が現れます。時間制限やペナルティはありません。</div></div><button class="primary" data-close style="width:100%">遊ぶ</button></div></div>
+<div class="overlay" id="helpDialog" hidden><div class="dialog"><div class="dialogtop"><h2>遊び方</h2><button data-close>閉じる</button></div><div class="helpitem"><div class="helpnum">9</div><div><b>数字は明るいマスの個数</b><br>数字自身を含む3×3のうち、同じエリアにあるマスだけを数えます。エリア外は数えません。</div></div><div class="helpitem"><div class="helpnum">0</div><div><b>確定できるところから</b><br>必要な明るいマスが全部そろったら、残りはすべて暗い。残りの明マス数が未確定マス数と同じなら、残りはすべて明るい。周囲がすべて正しく塗れた数字は薄く表示されます。</div></div><div class="helpitem"><div class="helpnum">✓</div><div><b>数字は1つずつ見ればOK</b><br>数字同士を比較したり、仮に塗って試したりする必要はありません。すべてのエリアは、数字1つの周囲だけを順番に確定して解けるように検証済みです。</div></div><div class="helpitem"><div class="helpnum">⇄</div><div><b>タップ・スワイプ・ピンチ</b><br>下のボタンで色を選択、タップで塗る。ドラッグで移動、二本指や＋−でズーム。PCでは 1：明・2：暗・3：消す、Ctrl+Z で取り消し。</div></div><div class="helpitem"><div class="helpnum">✧</div><div><b>完成したエリアから絵が見える</b><br>全マスが正解になるとエリアの絵が現れます。時間制限やペナルティはありません。</div></div><button class="primary" data-close style="width:100%">遊ぶ</button></div></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), board=$('#board'), ctx=board.getContext('2d',{alpha:false}), wrap=$('#boardWrap');
-const PREFIX='hikari-garden-v1:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
+const PREFIX='hikari-garden-v2:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
 const fmt=n=>n.toLocaleString('ja-JP'), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function mix(n){n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0}
 function hash(x,y,z=0){return mix(Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z+53,83492791))/4294967296}
 function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 function stored(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
-let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));
+let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,stored('hikari-garden-v1:settings',{})));
 if(![200,500,1000].includes(settings.size))settings.size=1000;
 let N=1000,T=100, tileIds,regions=[],art,bits,artData,active=0,worldFilled=0,completedCount=0,mode=L,focus=null,hintMark=null,checkMode=false,toastTimer,saveTimer,lastDirty=new Set(),saveProblem=false;
 let scale=26,camX=0,camY=0,W=0,H=0,DPR=1,raf=0,started=false;
@@ -184,194 +184,128 @@ function drawSecretArtwork(g,size){
 }
 function initRegion(r){
  if(r.ready)return r;
- r.ready=true;r.w=r.maxX-r.minX+1;r.h=r.maxY-r.minY+1;
- r.index=new Int32Array(r.w*r.h).fill(-1);r.xs=new Int16Array(r.count);r.ys=new Int16Array(r.count);r.answer=new Uint8Array(r.count);let n=0;
- for(let y=r.minY;y<=r.maxY;y++)for(let x=r.minX;x<=r.maxX;x++)if(regionAt(x,y)===r.id){r.index[(y-r.minY)*r.w+x-r.minX]=n;r.xs[n]=x;r.ys[n]=y;r.answer[n]=bits[y*N+x];n++}
- r.clues=new Uint8Array(n);r.hasClue=new Uint8Array(n);r.neighbors=Array(n);r.pairs=Array(n);
- for(let i=0;i<n;i++){let ns=[],ps=[],x=r.xs[i],y=r.ys[i];for(let yy=y-2;yy<=y+2;yy++)for(let xx=x-2;xx<=x+2;xx++){let j=indexAt(r,xx,yy);if(j<0)continue;if(Math.abs(yy-y)<=1&&Math.abs(xx-x)<=1)ns.push(j);if(j>i)ps.push(j)}r.neighbors[i]=ns;r.pairs[i]=ps;r.clues[i]=ns.reduce((a,j)=>a+(r.answer[j]===L?1:0),0);r.hasClue[i]=hash(x,y,15)>.12?1:0}
- r.guides=new Uint8Array(n);let test=new Uint8Array(n);let done=0;
- // Validate every generated region using only explicit givens, single-clue and clue-overlap deductions.
- // If no deduction is possible, introduce a manual-marked starting clue, then continue verification.
- while(done<n){let result=findDeduction(r,test,false);if(result&&result.cells.length){for(const [j,v] of result.cells)if(!test[j]){if(r.answer[j]!==v)throw new Error('logical validation mismatch');test[j]=v;done++}}else{let best=-1,score=-1;for(let j=0;j<n;j++)if(!test[j]){let sc=0;for(const k of r.neighbors[j]){if(!r.hasClue[k])continue;let unknown=0;for(const m of r.neighbors[k])if(!test[m])unknown++;sc+=10/(unknown||1)}if(sc>score){best=j;score=sc}}if(best<0)throw new Error('validation incomplete');r.guides[best]=r.answer[best];test[best]=r.answer[best];done++}}
- r.verified=done===n;
- // Keep only the clues that participate in a complete logical proof, then
- // try removing further groups. The answer, regions, guides and save keys stay unchanged.
- sparsifyClues(r);
- r.state=new Uint8Array(n);if(r.saved&&r.saved!=='!'&&r.saved.length===n){for(let i=0;i<n;i++)r.state[i]=clamp(r.saved.charCodeAt(i)-48,0,2)}if(r.complete)r.state.set(r.answer);r.saved=null;return r
-}
-// Local deduction engine: all operations are 3×3 sums or the difference
-// of two overlapping sums. No branching over unknown cell values occurs.
-function createProofGraph(r){
- const n=r.count,edges=[],links=Array.from({length:n},()=>[]);
- for(let a=0;a<n;a++){
-  const aa=r.neighbors[a];
-  for(const b of r.pairs[a]){
-   const bb=r.neighbors[b],p=aa.filter(j=>!bb.includes(j)),q=bb.filter(j=>!aa.includes(j));
-   if(!p.length&&!q.length)continue;
-   const k=edges.length;edges.push({a,b,p,q});links[a].push(k);links[b].push(k);
-  }
+ r.w=r.maxX-r.minX+1;r.h=r.maxY-r.minY+1;
+ r.index=new Int32Array(r.w*r.h).fill(-1);r.xs=new Int16Array(r.count);r.ys=new Int16Array(r.count);let n=0;
+ for(let y=r.minY;y<=r.maxY;y++)for(let x=r.minX;x<=r.maxX;x++)if(regionAt(x,y)===r.id){
+  r.index[(y-r.minY)*r.w+x-r.minX]=n;r.xs[n]=x;r.ys[n]=y;n++;
  }
- return {edges,links};
-}
-function logicalProof(r,mask,graph,reverse=false){
- const n=r.count,ns=r.neighbors,edges=graph.edges,links=graph.links;
- const state=new Uint8Array(n),u=new Uint8Array(n),rem=new Int8Array(r.clues),used=new Uint8Array(n);
- const dq=[],pq=[],dIn=new Uint8Array(n),pIn=new Uint8Array(n);
- let dh=0,ph=0,filled=0;
- function schedule(i){if(!dIn[i]){dIn[i]=1;dq.push(i)}if(!pIn[i]){pIn[i]=1;pq.push(i)}}
- for(let z=0;z<n;z++){let i=reverse?n-1-z:z;u[i]=ns[i].length;if(mask[i])schedule(i)}
- function mark(i,v){
-  if(state[i]){if(state[i]!==v)throw Error('proof conflict');return}
-  if(v!==r.answer[i])throw Error('proof mismatch');
-  state[i]=v;filled++;
-  for(const k of ns[i])if(mask[k]){u[k]--;if(v===L)rem[k]--;schedule(k)}
- }
- for(let i=0;i<n;i++)if(r.guides[i])mark(i,r.guides[i]);
- while(filled<n&&(dh<dq.length||ph<pq.length)){
-  if(dh<dq.length){
-   let a=dq[dh++];dIn[a]=0;
-   if(!u[a]||(rem[a]!==0&&rem[a]!==u[a]))continue;
-   used[a]=1;const v=rem[a]===0?D:L;
-   for(const j of ns[a])if(!state[j])mark(j,v);
-   continue;
-  }
-  const a=pq[ph++];pIn[a]=0;
-  if(!u[a])continue;
-  const ee=links[a];
-  for(let z=0;z<ee.length&&filled<n;z++){
-   let e=edges[ee[reverse?ee.length-1-z:z]];
-   if(!mask[e.a]||!mask[e.b]||!u[e.a]||!u[e.b])continue;
-   let delta=rem[e.a]-rem[e.b],pc=0,qc=0;
-   for(const j of e.p)if(!state[j])pc++;
-   for(const j of e.q)if(!state[j])qc++;
-   if(!pc&&!qc)continue;
-   if(delta!==pc&&delta!==-qc)continue;
-   used[e.a]=used[e.b]=1;
-   const av=delta===pc?L:D,bv=av===L?D:L;
-   for(const j of e.p)if(!state[j])mark(j,av);
-   for(const j of e.q)if(!state[j])mark(j,bv);
-  }
- }
- return {solved:filled===n,used,filled};
-}
-// Prefer deductions that determine the largest number of cells for the
-// fewest newly used numbers, avoiding a proof full of one-cell deductions.
-function economicalProof(r,mask,graph,reverse=false){
- const n=r.count,ns=r.neighbors,edges=graph.edges,links=graph.links,total=n+edges.length;
- const state=new Uint8Array(n),u=new Uint8Array(n),rem=new Int8Array(r.clues),used=new Uint8Array(n);
- const versions=new Int32Array(total),queued=new Uint8Array(total),dirty=[],heap=[];
- let filled=0;
- function push(id,score){const item={id,score,v:versions[id]};let i=heap.length;heap.push(item);while(i){let p=(i-1)>>1;if(heap[p].score>=score)break;heap[i]=heap[p];i=p}heap[i]=item}
- function pop(){if(!heap.length)return null;let top=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].score>heap[c].score)c++;if(heap[c].score<=last.score)break;heap[i]=heap[c];i=c}heap[i]=last}return top}
- function schedule(id){if(!queued[id]){queued[id]=1;dirty.push(id)}}
- function changed(a){if(!mask[a])return;schedule(a);for(const k of links[a]){const e=edges[k];if(mask[e.a]&&mask[e.b])schedule(n+k)}}
- function mark(j,v){
-  if(state[j]){if(state[j]!==v)throw Error('proof conflict');return}
-  if(v!==r.answer[j])throw Error('proof mismatch');state[j]=v;filled++;
-  for(const a of ns[j])if(mask[a]){u[a]--;if(v===L)rem[a]--;changed(a)}
- }
- for(let i=0;i<n;i++)u[i]=ns[i].length;
- for(let i=0;i<n;i++)if(r.guides[i])mark(i,r.guides[i]);
- for(let i=0;i<n;i++)if(mask[i])changed(i);
- function evaluate(id){
-  let gain=0,cost=0;
-  if(id<n){
-   if(!mask[id]||!u[id]||(rem[id]!==0&&rem[id]!==u[id]))return 0;
-   gain=u[id];cost=used[id]?0:1;
-  }else{
-   const e=edges[id-n];if(!mask[e.a]||!mask[e.b]||!u[e.a]||!u[e.b])return 0;
-   let pc=0,qc=0;for(const j of e.p)if(!state[j])pc++;for(const j of e.q)if(!state[j])qc++;
-   if(!pc&&!qc)return 0;const delta=rem[e.a]-rem[e.b];if(delta!==pc&&delta!==-qc)return 0;
-   gain=pc+qc;cost=(used[e.a]?0:1)+(used[e.b]?0:1);
-  }
-  // A deterministic tiebreak gives two different complete proofs.
-  return gain/(cost||.18)+gain*.001+(id<n?.0001:0)+(reverse?id:total-id)/total*.00001;
- }
- while(filled<n){
-  for(const id of dirty){queued[id]=0;versions[id]++;const score=evaluate(id);if(score>0)push(id,score)}
-  dirty.length=0;
-  let item;do{item=pop()}while(item&&item.v!==versions[item.id]);
-  if(!item)break;
-  const id=item.id;
-  if(id<n){const v=rem[id]===0?D:L;used[id]=1;changed(id);for(const j of ns[id])if(!state[j])mark(j,v)}
-  else{const e=edges[id-n];let pc=0;for(const j of e.p)if(!state[j])pc++;const av=rem[e.a]-rem[e.b]===pc?L:D,bv=av===L?D:L;used[e.a]=used[e.b]=1;changed(e.a);changed(e.b);for(const j of e.p)if(!state[j])mark(j,av);for(const j of e.q)if(!state[j])mark(j,bv)}
- }
- return {solved:filled===n,used,filled};
-}
-function packClues(mask){
- let out='';for(let i=0;i<mask.length;i+=4){let v=0;for(let j=0;j<4&&i+j<mask.length;j++)v|=mask[i+j]<<j;out+=v.toString(16)}return out;
-}
-function unpackClues(str,n){
- if(typeof str!=='string'||str.length!==Math.ceil(n/4)||!/^[0-9a-f]+$/.test(str))return null;
- const mask=new Uint8Array(n);for(let i=0;i<n;i++)mask[i]=(parseInt(str[i>>2],16)>>(i%4))&1;return mask;
-}
-function sparsifyClues(r){
- const base=new Uint8Array(r.hasClue),graph=createProofGraph(r);
- r.originalClueCount=base.reduce((a,b)=>a+b,0);
- const cacheKey='hikari-garden-sparse-min-v2:'+N+':'+r.id;
- let packed=r.cachedSparse||null;try{packed=packed||sessionStorage.getItem(cacheKey)}catch{}
- let cached=unpackClues(packed,r.count);
- if(cached&&cached.every((v,i)=>!v||base[i])&&logicalProof(r,cached,graph,false).solved){
-  r.hasClue=cached;r.sparseClueCount=cached.reduce((a,b)=>a+b,0);r.cachedSparse=packed;r.verified=true;return;
- }
- let best=base,bestCount=r.originalClueCount;
- // Run logical proofs in both scan directions. Unused clues cannot be
- // needed by the chosen proof and may be removed all at once.
- for(const reverse of [false,true]){
-  const p=economicalProof(r,base,graph,reverse);
-  if(!p.solved)continue;
-  const count=p.used.reduce((a,b)=>a+b,0);
-  if(count<bestCount){best=p.used;bestCount=count}
- }
- // Deterministically try removing groups of remaining clues. A successful
- // proof is also an opportunity to discard every other unused clue.
- // The finite search budget keeps region opening responsive on mobile.
- const shuffled=[];for(let i=0;i<r.count;i++)if(best[i])shuffled.push(i);
- const random=rng(19031+r.id*13+N*19);
- for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
- let budget=80,attempt=0;
- function tryRemove(group){
-  if(budget<=0)return;const live=group.filter(i=>best[i]);if(!live.length)return;
-  budget--;attempt++;
-  const next=new Uint8Array(best);for(const i of live)next[i]=0;
-  const proof=logicalProof(r,next,graph,attempt%2===0);
-  if(proof.solved){best=proof.used;return}
-  if(live.length>1){let mid=live.length>>1;tryRemove(live.slice(0,mid));tryRemove(live.slice(mid))}
- }
- // Spread removal attempts across the region rather than exhausting the
- // budget on one cluster. Small batches make each successful cut useful.
- const groups=18,chunk=Math.max(1,Math.ceil(shuffled.length/groups));
- let failed=[];
- for(let i=0;i<shuffled.length&&budget>0;i+=chunk){
-  const group=shuffled.slice(i,i+chunk),next=new Uint8Array(best);
-  for(const j of group)next[j]=0;
-  const proof=logicalProof(r,next,graph,false);budget--;attempt++;
-  if(proof.solved)best=proof.used;else failed.push(group);
- }
- // Then remove smaller subsets from the unsuccessful batches.
- for(const group of failed){if(budget<=0)break;tryRemove(group)}
- // A final one-by-one pass: once a clue cannot be removed it will
- // still be necessary after any later removals (monotonicity).
- function coverage(mask){const c=new Uint8Array(r.count);for(let i=0;i<r.count;i++)if(mask[i])for(const j of r.neighbors[i])c[j]++;return c}
- let cover=coverage(best);
- for(const j of shuffled){
-  if(!best[j])continue;
-  if(r.neighbors[j].some(i=>!r.guides[i]&&cover[i]===1))continue;
-  const next=new Uint8Array(best);next[j]=0;
-  const proof=logicalProof(r,next,graph,false);
-  if(proof.solved){best=proof.used;cover=coverage(best)}
- }
- const final=logicalProof(r,best,graph,false);
- if(!final.solved)throw Error('sparse puzzle failed logical validation');
- r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.verified=true;r.cachedSparse=packClues(best);try{sessionStorage.setItem(cacheKey,r.cachedSparse)}catch{}
+ r.neighbors=Array(n);
+ for(let i=0;i<n;i++){let ns=[],x=r.xs[i],y=r.ys[i];for(let yy=y-1;yy<=y+1;yy++)for(let xx=x-1;xx<=x+1;xx++){let j=indexAt(r,xx,yy);if(j>=0)ns.push(j)}r.neighbors[i]=ns}
+ generateDirectPuzzle(r);
+ r.state=new Uint8Array(n);
+ if(r.saved&&r.saved!=='!'&&r.saved.length===n){for(let i=0;i<n;i++)r.state[i]=clamp(r.saved.charCodeAt(i)-48,0,2)}
+ if(r.complete)r.state.set(r.answer);
+ r.saved=null;r.ready=true;return r;
 }
 function indexAt(r,x,y){if(x<r.minX||x>r.maxX||y<r.minY||y>r.maxY)return -1;return r.index[(y-r.minY)*r.w+(x-r.minX)]}
-function findDeduction(r,state,includeGuides=true){
- let n=r.count,unknown=Array(n),rem=new Int8Array(n);
- if(includeGuides)for(let i=0;i<n;i++)if(r.guides[i]&&state[i]!==r.guides[i])return {cells:[[i,r.guides[i]]],sources:[i],type:'guide'};
- for(let i=0;i<n;i++){if(!r.hasClue[i]){unknown[i]=[];continue}let a=[],rr=r.clues[i];for(const j of r.neighbors[i]){if(!state[j])a.push(j);else if(state[j]===L)rr--}if(rr<0||rr>a.length)return {cells:[],sources:[i],type:'contradiction'};unknown[i]=a;rem[i]=rr;if(a.length&&(rr===0||rr===a.length))return {cells:a.map(j=>[j,rr===0?D:L]),sources:[i],type:rr===0?'zero':'full'}}
- for(let i=0;i<n;i++){let a=unknown[i];if(!a.length)continue;for(const j of r.pairs[i]){let b=unknown[j];if(!b.length)continue;let p=a.filter(x=>!b.includes(x)),q=b.filter(x=>!a.includes(x));let delta=rem[i]-rem[j];if(delta>p.length||delta< -q.length)return {cells:[],sources:[i,j],type:'contradiction'};if(p.length+q.length&&delta===p.length)return {cells:[...p.map(k=>[k,L]),...q.map(k=>[k,D])],sources:[i,j],type:'overlap'};if(p.length+q.length&&delta===-q.length)return {cells:[...p.map(k=>[k,D]),...q.map(k=>[k,L])],sources:[i,j],type:'overlap'}}}
- return null;
+// A single clue may resolve its unknown neighbours only when the number
+// of light cells still needed is zero, or equals the unknown count.
+// This engine deliberately has no multi-clue comparison or search.
+function directProof(r,mask){
+ const n=r.count,state=new Uint8Array(n),unknown=new Uint8Array(n),remaining=new Int8Array(r.clues);
+ const used=new Uint8Array(n),queued=new Uint8Array(n),queue=[];
+ let head=0,filled=0,steps=0;
+ function schedule(i){
+  if(!mask[i]||queued[i]||!unknown[i])return;
+  if(remaining[i]===0||remaining[i]===unknown[i]){queued[i]=1;queue.push(i)}
+ }
+ for(let i=0;i<n;i++)unknown[i]=r.neighbors[i].length;
+ for(let i=0;i<n;i++)schedule(i);
+ while(head<queue.length){
+  let i=queue[head++];queued[i]=0;
+  if(!unknown[i]||(remaining[i]!==0&&remaining[i]!==unknown[i]))continue;
+  let value=remaining[i]===0?D:L;
+  used[i]=1;steps++;
+  for(const j of r.neighbors[i])if(!state[j]){
+   // r.answer is an assertion only, not a source of a move.
+   if(value!==r.answer[j])throw Error('単一数字の論理検証に失敗');
+   state[j]=value;filled++;
+   for(const k of r.neighbors[j])if(mask[k]){unknown[k]--;if(value===L)remaining[k]--;schedule(k)}
+  }
+ }
+ return {solved:filled===n,used,filled,steps};
+}
+// Build the answer in the order a player can discover it. Each selected
+// clue assigns ALL of its not-yet-assigned cells the same value, so that
+// after its predecessors are known, that clue alone determines them.
+// Finally derive the numbers from the answer and verify them from blank.
+function generateDirectPuzzle(r){
+ const n=r.count,ns=r.neighbors,answer=new Uint8Array(n),mask=new Uint8Array(n);
+ const open=new Uint8Array(n),priority=new Float32Array(n),random=rng(746819+N*997+r.id*8191);
+ for(let i=0;i<n;i++){open[i]=ns[i].length;priority[i]=random()}
+ let filled=0;
+ function assignGroup(i){
+  if(!open[i])return;
+  let target=0,unknown=0,known=0,bright=0;
+  for(const j of ns[i]){
+   if(!answer[j]){target+=bits[r.ys[j]*N+r.xs[j]]===L?1:0;unknown++}
+   else{known++;if(answer[j]===L)bright++}
+  }
+  let p=.27+.46*(target/unknown);if(known)p=p*.73+(1-bright/known)*.27;
+  let value=random()<p?L:D;
+  mask[i]=1;
+  for(const j of ns[i])if(!answer[j]){
+   answer[j]=value;filled++;
+   for(const k of ns[j])open[k]--;
+  }
+ }
+ // A few independent starting windows keep the puzzle approachable in
+ // different parts of every region, rather than forcing a long chain.
+ for(const [tx,ty] of r.tiles){
+  let x=tx*TILE+3+Math.floor(random()*4),y=ty*TILE+3+Math.floor(random()*4);
+  let i=indexAt(r,x,y);if(i>=0)assignGroup(i);
+ }
+ while(filled<n){
+  let best=-1,score=-Infinity;
+  for(let i=0;i<n;i++){
+   let u=open[i];if(!u)continue;
+   let known=ns[i].length-u;
+   // Prefer large groups, while growing from existing solved neighbourhoods.
+   let merit=u+(known?3.1:0)+priority[i]*1.7-(u===1?2.0:0);
+   if(merit>score){score=merit;best=i}
+  }
+  if(best<0)throw Error('問題生成が中断されました');
+  assignGroup(best);
+ }
+ r.answer=answer;r.clues=new Uint8Array(n);
+ for(let i=0;i<n;i++)r.clues[i]=ns[i].reduce((sum,j)=>sum+(answer[j]===L?1:0),0);
+ const initial=directProof(r,mask);
+ if(!initial.solved)throw Error('数字1個の解法のみでは解けません');
+ let best=initial.used;
+ r.originalClueCount=mask.reduce((a,b)=>a+b,0);
+ // Each redundant clue is removed and the remaining puzzle tested again.
+ // A clue that cannot be removed will remain essential after later removals.
+ let order=[];for(let i=0;i<n;i++)if(best[i])order.push(i);
+ for(let i=order.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ function coverOf(m){let c=new Uint8Array(n);for(let i=0;i<n;i++)if(m[i])for(const j of ns[i])c[j]++;return c}
+ let cover=coverOf(best);
+ for(const i of order){
+  if(!best[i]||ns[i].some(j=>cover[j]===1))continue;
+  const next=new Uint8Array(best);next[i]=0;
+  const result=directProof(r,next);
+  if(result.solved){best=result.used;cover=coverOf(best)}
+ }
+ const proof=directProof(r,best);
+ if(!proof.solved||proof.filled!==n)throw Error('最終検証に失敗しました');
+ r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.verified=true;
+}
+function findDeduction(r,state){
+ let first=null,visible=null;
+ for(let i=0;i<r.count;i++){
+  if(!r.hasClue[i])continue;
+  let cells=[],remaining=r.clues[i];
+  for(const j of r.neighbors[i]){if(!state[j])cells.push(j);else if(state[j]===L)remaining--}
+  if(remaining<0||remaining>cells.length)return {cells:[],sources:[i],type:'contradiction'};
+  if(!cells.length||(remaining!==0&&remaining!==cells.length))continue;
+  const type=remaining===0?'zero':'full',value=remaining===0?D:L;
+  const result={cells:cells.map(j=>[j,value]),sources:[i],type};
+  if(!first)first=result;
+  const x=r.xs[i],y=r.ys[i];
+  if(x>=camX&&x<camX+W/scale-1&&y>=camY+1&&y<camY+H/scale-1){
+   if(!visible||result.cells.length>visible.cells.length)visible=result;
+  }
+ }
+ return visible||first;
 }
 function loadWorld(size){
  if(started)flush();generationToken++;preparing=false;$('#preparing').hidden=true;N=size;settings.size=size;saveSettings();makeRegions();loadArt();meta=stored(key('meta'),{});worldFilled=0;completedCount=0;lastDirty.clear();
@@ -383,7 +317,7 @@ function loadWorld(size){
 function updateStats(){let r=regions[active];$('#areaLabel').textContent='エリア '+(active+1);$('#areaCount').textContent=fmt(r.filled)+' / '+fmt(r.count);$('#areaBar').style.width=100*r.filled/r.count+'%';$('#worldSize').textContent='('+fmt(N*N)+'マス)';let p=worldFilled/(N*N)*100;$('#worldCount').textContent=p.toFixed(p<1?3:2)+'%';$('#worldBar').style.width=p+'%';$('#areaPill').textContent=r.complete?'✦ エリア '+(r.id+1)+'　完成！':'エリア '+(r.id+1)+' / '+fmt(regions.length);$('#hint').disabled=r.complete||preparing;$('#check').disabled=r.complete||preparing;updateUndo()}
 function updateUndo(){$('#undo').disabled=!regions[active]?.history.length||regions[active]?.complete||preparing}
 function setMode(v){mode=v;document.querySelectorAll('[data-mode]').forEach(b=>{let active=Number(b.dataset.mode)===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))})}
-function releaseRegion(r){if(!r?.ready)return;if(!r.complete&&r.state){r.saved=encode(r.state);saveRegion(r)}r.ready=false;for(const k of ['index','xs','ys','answer','clues','hasClue','neighbors','pairs','guides','state'])delete r[k]}
+function releaseRegion(r){if(!r?.ready)return;if(!r.complete&&r.state){r.saved=encode(r.state);saveRegion(r)}r.ready=false;for(const k of ['index','xs','ys','answer','clues','hasClue','neighbors','state'])delete r[k]}
 function activate(id,center=true){
  if(id<0||id>=regions.length)return;
  const ticket=++generationToken;if(id!==active)releaseRegion(regions[active]);active=id;
@@ -416,7 +350,7 @@ function draw(){
    if(regionAt(x,y)!==active)continue;let i=indexAt(r,x,y),v=r.state[i],px=(x-camX)*s,py=(y-camY)*s,sel=f>=0&&r.hasClue[f]&&r.neighbors[f].includes(i),source=hintSources.has(i),target=hintCells.has(i);let info=null;if(checkMode||settings.remaining||v)info=clueInfo(r,i);
    ctx.fillStyle=v===L?'#e9ce8c':v===D?'#926475':sel&&settings.focus?'#3c5953':'#2d4441';ctx.fillRect(px+.25,py+.25,s-.5,s-.5);
    if(s>=12){ctx.strokeStyle=v?'#00000020':'#182b2a';ctx.lineWidth=.55;ctx.strokeRect(px+.35,py+.35,s-.7,s-.7)}
-   if(target||source){ctx.fillStyle=target?'#e5f8c038':'#79c0e535';ctx.fillRect(px,py,s,s);if(target){ctx.strokeStyle='#b9f6aa';ctx.lineWidth=Math.max(1,s*.07);ctx.strokeRect(px+2,py+2,s-4,s-4)}if(source){ctx.strokeStyle=hintMark.sources[1]===i?'#d6b1f0':'#8acfe9';ctx.lineWidth=Math.max(1.4,s*.08);ctx.strokeRect(px+.6,py+.6,s-1.2,s-1.2)}}
+   if(target||source){ctx.fillStyle=target?'#e5f8c038':'#79c0e535';ctx.fillRect(px,py,s,s);if(target){ctx.strokeStyle='#b9f6aa';ctx.lineWidth=Math.max(1,s*.07);ctx.strokeRect(px+2,py+2,s-4,s-4)}if(source){ctx.strokeStyle='#8acfe9';ctx.lineWidth=Math.max(1.4,s*.08);ctx.strokeRect(px+.6,py+.6,s-1.2,s-1.2)}}
    if(s>=11&&r.hasClue[i]){
     let num=settings.remaining?(info||clueInfo(r,i)).rem:r.clues[i];
     // Completed clues fade almost into the painted tile. A painted clue
@@ -424,12 +358,11 @@ function draw(){
     const done=!!info?.satisfied,bad=!!(checkMode&&info?.bad);
     ctx.fillStyle=bad?'#ff9a9e':v===L?'#51452f':v===D?'#fff3e9':'#f0f7eb';
     ctx.globalAlpha=bad ? 1 : done ? .14 : v ? .82 : 1;
-    ctx.font=(done?'500 ':'650 ')+Math.max(9,Math.floor(s*.49))+'px system-ui,sans-serif';
+    ctx.font=(done?'500 ':'600 ')+Math.max(9,Math.floor(s*.49))+'px system-ui,sans-serif';
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(num,px+s/2,py+s/2+0.25);
     ctx.globalAlpha=1;
    }
-   if(r.guides[i]&&!v&&s>=10){ctx.fillStyle=r.guides[i]===L?'#f5d881':'#d99cb5';ctx.beginPath();ctx.arc(px+s*.79,py+s*.21,Math.max(1.6,s*.085),0,Math.PI*2);ctx.fill();if(s>=20){ctx.font='bold '+Math.floor(s*.30)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r.guides[i]===L?'☀':'☾',px+s*.22,py+s*.22)}}
-   if(checkMode&&((r.hasClue[i]&&info?.bad)||(r.guides[i]&&v&&v!==r.guides[i]))){ctx.strokeStyle='#ff8886';ctx.lineWidth=2;ctx.strokeRect(px+1.2,py+1.2,s-2.4,s-2.4)}
+   if(checkMode&&r.hasClue[i]&&info?.bad){ctx.strokeStyle='#ff8886';ctx.lineWidth=2;ctx.strokeRect(px+1.2,py+1.2,s-2.4,s-2.4)}
    if(f===i&&settings.focus){ctx.strokeStyle='#faf0c3';ctx.lineWidth=Math.max(1.5,s*.08);ctx.strokeRect(px+1,py+1,s-2,s-2)}
   }
  }
@@ -440,16 +373,20 @@ function draw(){
 }
 function place(x,y){
  if(preparing)return;let id=regionAt(x,y);if(id<0)return;if(id!==active){activate(id,false);return}let r=regions[id];if(r.complete)return;let i=indexAt(r,x,y);if(i<0)return;focus={id,i};hintMark=null;checkMode=false;const old=r.state[i];if(old!==mode){r.history.push([i,old]);if(r.history.length>1000)r.history.shift();writeCell(r,i,mode);if(!r.complete)audioEffect(mode===L?'light':mode===D?'dark':'erase')}else{requestDraw()}
- if(!r.complete){let k=clueInfo(r,i);let guide=r.guides[i]?'　手がかり：'+(r.guides[i]===L?'明るい':'暗い'):'';msg(r.hasClue[i]?'数字 '+r.clues[i]+' ｜ 明 '+k.bright+' ｜ 未確定 '+k.unknown+' ｜ 残り明 '+k.rem+guide:'数字のないマス。周囲の数字を手がかりに塗ってね。'+guide)}
+ if(!r.complete){let k=clueInfo(r,i);msg(r.hasClue[i]?'数字 '+r.clues[i]+' ｜ 明 '+k.bright+' ｜ 未確定 '+k.unknown+' ｜ 残り明 '+k.rem:'数字のないマス。近くの数字を手がかりに塗ってね。')}
 }
 function writeCell(r,i,v){let old=r.state[i];if(old===v)return;r.state[i]=v;let delta=(v!==0?1:0)-(old!==0?1:0);r.filled+=delta;worldFilled+=delta;dirty(r);if(r.filled===r.count){let good=true;for(let j=0;j<r.count;j++)if(r.state[j]!==r.answer[j]){good=false;break}if(good){r.complete=true;completedCount++;r.history=[];focus=null;hintMark=null;checkMode=false;audioEffect('complete');showToast('✦ エリア '+(r.id+1)+' 完成！');$('#boardWrap').classList.add('flash');setTimeout(()=>$('#boardWrap').classList.remove('flash'),650);msg('おめでとう！絵が現れました。次のエリアへ進めます。');if(completedCount===regions.length)showToast('✦ 作品が全部完成！');flush()}else{checkMode=true;msg('全マスを塗りました。数字と矛盾するところを確認してね。');showToast('もう少し！数字を確認してね')}}updateStats();requestDraw()}
 function undo(){let r=regions[active];if(preparing||r.complete||!r.history.length)return;let [i,v]=r.history.pop();hintMark=null;checkMode=false;focus={id:r.id,i};writeCell(r,i,v);msg('直前の操作を戻しました。');audioEffect('erase')}
 function hint(){
- let r=regions[active];if(preparing||r.complete)return;let result=findDeduction(r,r.state,true);if(!result){msg('今の塗り方から確定できる場所が見つかりません。確認ボタンで矛盾を探してね。');checkMode=true;requestDraw();return}
- hintMark=result;focus=null;const i=result.cells.length?result.cells[0][0]:result.sources[0];let x=r.xs[i],y=r.ys[i];if(x<camX+1||x>camX+W/scale-1||y<camY+2||y>camY+H/scale-1){camX=x+.5-W/(2*scale);camY=y+.5-H/(2*scale);clampCam()}
- if(result.type==='guide')msg('手がかり：太陽は明るい、月は暗いマス。そこから始めよう！');else if(result.type==='zero')msg('青枠の数字は必要な明るいマスがそろっています。緑枠の未確定マスはすべて暗い。');else if(result.type==='full')msg('青枠の数字では、残った未確定マスがすべて明るくなります。');else if(result.type==='overlap'){let [a,b]=result.sources,aa=clueInfo(r,a).rem,bb=clueInfo(r,b).rem,onlyA=r.neighbors[a].filter(j=>!r.state[j]&&!r.neighbors[b].includes(j)),aBright=aa-bb===onlyA.length;msg('青枠の残り明 '+aa+'、紫枠 '+bb+'。青側だけの未確定マスは'+(aBright?'明':'暗')+'、紫側だけは'+(aBright?'暗':'明')+'と確定。');}else{msg('青枠の数字と、今の塗り方が矛盾しています。確認してね。');checkMode=true}requestDraw();dirty()
+ let r=regions[active];if(preparing||r.complete)return;let result=findDeduction(r,r.state);if(!result){msg('今の塗り方から確定できる場所が見つかりません。確認ボタンで矛盾を探してね。');checkMode=true;requestDraw();return}
+ hintMark=result;focus=null;const i=result.cells.length?result.cells[0][0]:result.sources[0];let x=r.xs[i],y=r.ys[i];if(x<camX+1||x>camX+W/scale-1||y<camY+2||y>camY+H/scale-1){camX=clamp(x+.5-W/(2*scale),-1,Math.max(-1,N-W/scale+1));camY=clamp(y+.5-H/(2*scale),-1.8,Math.max(-1.8,N-H/scale+1.8));clampCam()}
+ const clue=result.sources[0],k=clueInfo(r,clue);
+ if(result.type==='zero')msg('青枠の数字 '+r.clues[clue]+' は、必要な明るいマスが全部そろっています。緑枠は全部暗い。');
+ else if(result.type==='full')msg('青枠はあと明るいマス '+k.rem+' 個、未確定も '+k.unknown+' 個。緑枠は全部明るい。');
+ else{msg('青枠の数字と今の塗り方が矛盾しています。確認してね。');checkMode=true}
+ requestDraw();dirty()
 }
-function check(){let r=regions[active];if(preparing||r.complete)return;checkMode=!checkMode;hintMark=null;if(!checkMode){msg('矛盾表示をオフにしました。');requestDraw();return}let bad=0;for(let i=0;i<r.count;i++)if((r.hasClue[i]&&clueInfo(r,i).bad)||(r.guides[i]&&r.state[i]&&r.state[i]!==r.guides[i]))bad++;msg(bad?'矛盾している数字・手がかりが '+bad+' 個あります。赤い枠を確認してね。':'今のところ数字・手がかりとの直接の矛盾はありません。');requestDraw()}
+function check(){let r=regions[active];if(preparing||r.complete)return;checkMode=!checkMode;hintMark=null;if(!checkMode){msg('矛盾表示をオフにしました。');requestDraw();return}let bad=0;for(let i=0;i<r.count;i++)if(r.hasClue[i]&&clueInfo(r,i).bad)bad++;msg(bad?'矛盾している数字が '+bad+' 個あります。赤い枠を確認してね。':'今のところ数字との直接の矛盾はありません。');requestDraw()}
 let audioCtx=null;
 function audioEffect(type){if(!settings.sound||!settings.volume)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});let t=audioCtx.currentTime,vol=settings.volume/100;function tone(freq,at,dur,gain,shape='sine',end=freq*.72){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=shape;o.frequency.setValueAtTime(freq,at);o.frequency.exponentialRampToValueAtTime(Math.max(30,end),at+dur);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*vol),at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g).connect(audioCtx.destination);o.start(at);o.stop(at+dur+.01)}
  if(type==='light'){tone(840,t,.10,.10,'sine',490);tone(1560,t,.045,.018,'triangle',770)}else if(type==='dark'){tone(470,t,.11,.10,'sine',210);tone(760,t,.05,.019,'triangle',330)}else if(type==='erase'){tone(1050,t,.085,.045,'triangle',220)}else{[660,880,1100,1320].forEach((f,i)=>tone(f,t+i*.075,.23,.075,'sine',f*.98))}
@@ -484,8 +421,8 @@ function toggleRemaining(v){settings.remaining=v;syncSettings();saveSettings();r
 $('#remaining').onclick=()=>toggleRemaining(!settings.remaining);$('#remainingToggle').onchange=e=>toggleRemaining(e.target.checked);
 $('#sound').onchange=e=>{settings.sound=e.target.checked;saveSettings();if(settings.sound)audioEffect('light')};$('#volume').oninput=e=>{settings.volume=Number(e.target.value);$('#volumeText').textContent=settings.volume+'%';saveSettings()};$('#volume').onchange=()=>audioEffect('light');$('#focusToggle').onchange=e=>{settings.focus=e.target.checked;saveSettings();requestDraw()};
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{let size=Number(b.dataset.size);if(size===N)return;closeDialogs();loadWorld(size);showToast(fmt(size*size)+' マスの庭を開きました')});
-$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v1',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
-$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format!=='hikari-garden-v1'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v1:(settings|(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
+$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v2',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-direct-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
+$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format==='hikari-garden-v1'){showToast('旧版のセーブは新しい問題に引き継げません');return}if(b.format!=='hikari-garden-v2'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v2:(settings|(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
 window.addEventListener('keydown',e=>{if(document.querySelector('.overlay:not([hidden])')){if(e.key==='Escape')closeDialogs();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='1')setMode(L);if(e.key==='2')setMode(D);if(e.key==='3')setMode(U);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}if(e.key==='+'||e.key==='=')zoomAt(1.2);if(e.key==='-')zoomAt(.83);if(e.key.toLowerCase()==='m')openDialog('#mapDialog');if(e.key.startsWith('Arrow')){e.preventDefault();let d=4;if(e.key==='ArrowLeft')camX-=d;if(e.key==='ArrowRight')camX+=d;if(e.key==='ArrowUp')camY-=d;if(e.key==='ArrowDown')camY+=d;clampCam();dirty();requestDraw()}});
 loadWorld(settings.size);
 </script>
