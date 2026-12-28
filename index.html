@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#202c2f;--panel:#2d3d3e;--panel2:#354949;--line:#4a5d5b;--text:#f4f0df;--muted:#a9bdb7;--gold:#efcb77;--dark:#956675;--green:#91bdab;--screen:#152526}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px;overscroll-behavior:none}body{-webkit-user-select:none;user-select:none}button,input{font:inherit}button{color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:650;padding:9px 12px;white-space:nowrap;transition:background .12s,transform .12s}button:active{transform:scale(.97);background:#46605b}button:disabled{opacity:.42;cursor:default}button:focus-visible{outline:2px solid var(--gold)}button.primary{background:var(--gold);color:#25302d;border-color:var(--gold)}#app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);max-width:1800px;margin:auto}
-header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:850;letter-spacing:.03em;line-height:1.15}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px;letter-spacing:.1em}.headbuttons{display:flex;gap:6px}.iconbtn{min-width:40px;padding:8px 10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line)}.stat{min-width:0}.statline{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}.statline b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text)}.bar{height:5px;margin-top:5px;background:#20302e;border-radius:8px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--green);transition:width .15s}.stat:first-child .bar>div{background:var(--gold)}.board-wrap{flex:1;position:relative;min-height:0;overflow:hidden;background:var(--screen)}#board{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;outline:none}.floating{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;gap:6px}.floating>*{pointer-events:auto}.pill{background:#203331e8;border:1px solid #5c7772;border-radius:10px;padding:6px 9px;color:var(--text);font-size:11px;box-shadow:0 4px 20px #0004;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zoom{display:flex;gap:5px;align-items:center}.zoom button{width:34px;height:34px;padding:0;background:#293d3bed;box-shadow:0 3px 12px #0004;font-size:18px}.status{padding:7px 13px;min-height:34px;display:flex;align-items:center;gap:8px;background:#263635;color:var(--muted);border-top:1px solid var(--line);font-size:11.5px;line-height:1.4}.status strong{color:var(--gold)}.status span{flex:1}.status button{padding:5px 9px;font-size:11px}.bottom{padding:8px 10px 9px;background:var(--bg);display:flex;flex-direction:column;gap:7px}.paint{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.paint button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:15px;position:relative}.paint button.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#43554e}.swatch{width:22px;height:22px;border-radius:5px;border:1px solid #ffffff40;display:inline-block}.s-light{background:#efd18d}.s-dark{background:#916472}.s-erase{background:#2a4140;border:1px dashed #adc0ba}.actions{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:6px}.actions button{font-size:12px;padding:8px 4px;min-height:35px}.active-text{color:var(--gold)}
+header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:850;letter-spacing:.03em;line-height:1.15}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px;letter-spacing:.1em}.headbuttons{display:flex;gap:6px}.iconbtn{min-width:40px;padding:8px 10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line)}.stat{min-width:0}.statline{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}.statline b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text)}.bar{height:5px;margin-top:5px;background:#20302e;border-radius:8px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--green);transition:width .15s}.stat:first-child .bar>div{background:var(--gold)}.board-wrap{flex:1;position:relative;min-height:0;overflow:hidden;background:var(--screen)}#board{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;outline:none}.preparing{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:#15252645;z-index:4}.preparing[hidden]{display:none}.preparing span{border:1px solid #718d7c;background:#293c38ed;border-radius:12px;padding:14px 20px;box-shadow:0 6px 28px #0005;font-weight:650;color:#f0d69a}.floating{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;gap:6px}.floating>*{pointer-events:auto}.pill{background:#203331e8;border:1px solid #5c7772;border-radius:10px;padding:6px 9px;color:var(--text);font-size:11px;box-shadow:0 4px 20px #0004;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zoom{display:flex;gap:5px;align-items:center}.zoom button{width:34px;height:34px;padding:0;background:#293d3bed;box-shadow:0 3px 12px #0004;font-size:18px}.status{padding:7px 13px;min-height:34px;display:flex;align-items:center;gap:8px;background:#263635;color:var(--muted);border-top:1px solid var(--line);font-size:11.5px;line-height:1.4}.status strong{color:var(--gold)}.status span{flex:1}.status button{padding:5px 9px;font-size:11px}.bottom{padding:8px 10px 9px;background:var(--bg);display:flex;flex-direction:column;gap:7px}.paint{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.paint button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:15px;position:relative}.paint button.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#43554e}.swatch{width:22px;height:22px;border-radius:5px;border:1px solid #ffffff40;display:inline-block}.s-light{background:#efd18d}.s-dark{background:#916472}.s-erase{background:#2a4140;border:1px dashed #adc0ba}.actions{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:6px}.actions button{font-size:12px;padding:8px 4px;min-height:35px}.active-text{color:var(--gold)}
 #toast{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);max-width:90%;background:#dbebd9;color:#213c33;padding:10px 14px;border-radius:12px;text-align:center;box-shadow:0 5px 20px #0007;opacity:0;pointer-events:none;transition:opacity .18s;font-weight:700;z-index:5}#toast.show{opacity:1}
 .overlay{position:fixed;inset:0;z-index:20;background:#081615bd;display:flex;align-items:center;justify-content:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}.overlay[hidden]{display:none}.dialog{background:#293b3a;border:1px solid #59716a;border-radius:18px;max-width:520px;width:100%;max-height:95%;overflow:auto;padding:18px;box-shadow:0 12px 50px #0008}.dialog h2{font-size:20px;margin:0}.dialog p{color:var(--muted);line-height:1.6;font-size:13px}.dialogtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.dialogtop button{padding:6px 12px}.mapwrap{margin:10px auto;aspect-ratio:1;max-height:52vh;width:100%;display:flex;justify-content:center;align-items:center}#map{max-width:100%;max-height:100%;width:100%;height:100%;aspect-ratio:1;cursor:pointer;background:#182828;border:1px solid var(--line);border-radius:8px;touch-action:manipulation;object-fit:contain}.maplegend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:6px 0 12px}.maplegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.formrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.formrow input[type=range]{accent-color:var(--gold);width:110px}.formrow input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px}.sizebuttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.sizebuttons button{white-space:normal;text-align:center;padding:10px 2px;font-size:12px}.sizebuttons b{display:block;font-size:15px;margin-bottom:3px}.stackbtn{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.stackbtn button{flex:1}.helpitem{display:flex;gap:10px;align-items:flex-start;margin:13px 0;font-size:13px;line-height:1.6}.helpitem b{color:var(--gold)}.helpnum{flex:none;width:35px;height:35px;display:grid;place-items:center;background:#354e49;border-radius:9px;font-weight:800;color:var(--gold);font-size:17px}.flash{animation:flash .65s ease-out}@keyframes flash{0%{filter:brightness(1.6)}100%{filter:brightness(1)}}
 @media(min-width:760px){header{padding:12px 22px}.stats{padding:10px 22px}.brand{font-size:21px}.bottom{padding:10px 22px;flex-direction:row;align-items:center}.paint{flex:1}.actions{flex:1}.status{padding:8px 22px}.paint button{min-height:48px}.actions button{min-height:47px}.board-wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
@@ -20,7 +20,7 @@ header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-co
 <header><div class="brand">ひかりの庭<small>モザイクパズル</small></div><div class="headbuttons"><button id="mapOpen" class="iconbtn">全体図</button><button id="helpOpen" class="iconbtn" aria-label="遊び方">？</button><button id="settingsOpen" class="iconbtn" aria-label="設定">設定</button></div></header>
 <div class="stats"><div class="stat"><div class="statline"><span id="areaLabel">エリア</span><b id="areaCount">0 / 0</b></div><div class="bar"><div id="areaBar"></div></div></div><div class="stat"><div class="statline"><span>全体 <span id="worldSize"></span></span><b id="worldCount">0%</b></div><div class="bar"><div id="worldBar"></div></div></div></div>
 <div class="board-wrap" id="boardWrap">
-<canvas id="board" aria-label="モザイクパズル盤面"></canvas><div class="floating"><div class="pill" id="areaPill">エリア準備中</div><div class="zoom"><button id="zoomOut" aria-label="縮小">−</button><button id="fit" aria-label="エリア全体">▣</button><button id="zoomIn" aria-label="拡大">＋</button></div></div><div id="toast"></div></div>
+<canvas id="board" aria-label="モザイクパズル盤面"></canvas><div class="preparing" id="preparing" hidden aria-live="polite"><span>数字を準備しています…</span></div><div class="floating"><div class="pill" id="areaPill">エリア準備中</div><div class="zoom"><button id="zoomOut" aria-label="縮小">−</button><button id="fit" aria-label="エリア全体">▣</button><button id="zoomIn" aria-label="拡大">＋</button></div></div><div id="toast"></div></div>
 <div class="status"><span id="message">数字は自分を含む周囲9マスの明るいマスの数。</span><button id="check">確認</button></div>
 <div class="bottom"><div class="paint"><button class="active" data-mode="2" aria-pressed="true"><i class="swatch s-light"></i>明るい</button><button data-mode="1" aria-pressed="false"><i class="swatch s-dark"></i>暗い</button><button data-mode="0" aria-pressed="false"><i class="swatch s-erase"></i>消す</button></div><div class="actions"><button id="undo">↶ 戻す</button><button id="hint">💡 ヒント</button><button id="remaining">数字補助</button><button id="next">次のエリア ›</button></div></div>
 </div>
@@ -40,7 +40,7 @@ let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:
 if(![200,500,1000].includes(settings.size))settings.size=1000;
 let N=1000,T=100, tileIds,regions=[],art,bits,artData,active=0,worldFilled=0,completedCount=0,mode=L,focus=null,hintMark=null,checkMode=false,toastTimer,saveTimer,lastDirty=new Set(),saveProblem=false;
 let scale=26,camX=0,camY=0,W=0,H=0,DPR=1,raf=0,started=false;
-let meta={};
+let meta={},preparing=false,generationToken=0;
 function key(s){return PREFIX+N+':'+s}
 function put(k,v){try{localStorage.setItem(k,v);return true}catch(e){saveProblem=true;return false}}
 function showToast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -102,7 +102,176 @@ function initRegion(r){
  // If no deduction is possible, introduce a manual-marked starting clue, then continue verification.
  while(done<n){let result=findDeduction(r,test,false);if(result&&result.cells.length){for(const [j,v] of result.cells)if(!test[j]){if(r.answer[j]!==v)throw new Error('logical validation mismatch');test[j]=v;done++}}else{let best=-1,score=-1;for(let j=0;j<n;j++)if(!test[j]){let sc=0;for(const k of r.neighbors[j]){if(!r.hasClue[k])continue;let unknown=0;for(const m of r.neighbors[k])if(!test[m])unknown++;sc+=10/(unknown||1)}if(sc>score){best=j;score=sc}}if(best<0)throw new Error('validation incomplete');r.guides[best]=r.answer[best];test[best]=r.answer[best];done++}}
  r.verified=done===n;
+ // Keep only the clues that participate in a complete logical proof, then
+ // try removing further groups. The answer, regions, guides and save keys stay unchanged.
+ sparsifyClues(r);
  r.state=new Uint8Array(n);if(r.saved&&r.saved!=='!'&&r.saved.length===n){for(let i=0;i<n;i++)r.state[i]=clamp(r.saved.charCodeAt(i)-48,0,2)}if(r.complete)r.state.set(r.answer);r.saved=null;return r
+}
+// Local deduction engine: all operations are 3×3 sums or the difference
+// of two overlapping sums. No branching over unknown cell values occurs.
+function createProofGraph(r){
+ const n=r.count,edges=[],links=Array.from({length:n},()=>[]);
+ for(let a=0;a<n;a++){
+  const aa=r.neighbors[a];
+  for(const b of r.pairs[a]){
+   const bb=r.neighbors[b],p=aa.filter(j=>!bb.includes(j)),q=bb.filter(j=>!aa.includes(j));
+   if(!p.length&&!q.length)continue;
+   const k=edges.length;edges.push({a,b,p,q});links[a].push(k);links[b].push(k);
+  }
+ }
+ return {edges,links};
+}
+function logicalProof(r,mask,graph,reverse=false){
+ const n=r.count,ns=r.neighbors,edges=graph.edges,links=graph.links;
+ const state=new Uint8Array(n),u=new Uint8Array(n),rem=new Int8Array(r.clues),used=new Uint8Array(n);
+ const dq=[],pq=[],dIn=new Uint8Array(n),pIn=new Uint8Array(n);
+ let dh=0,ph=0,filled=0;
+ function schedule(i){if(!dIn[i]){dIn[i]=1;dq.push(i)}if(!pIn[i]){pIn[i]=1;pq.push(i)}}
+ for(let z=0;z<n;z++){let i=reverse?n-1-z:z;u[i]=ns[i].length;if(mask[i])schedule(i)}
+ function mark(i,v){
+  if(state[i]){if(state[i]!==v)throw Error('proof conflict');return}
+  if(v!==r.answer[i])throw Error('proof mismatch');
+  state[i]=v;filled++;
+  for(const k of ns[i])if(mask[k]){u[k]--;if(v===L)rem[k]--;schedule(k)}
+ }
+ for(let i=0;i<n;i++)if(r.guides[i])mark(i,r.guides[i]);
+ while(filled<n&&(dh<dq.length||ph<pq.length)){
+  if(dh<dq.length){
+   let a=dq[dh++];dIn[a]=0;
+   if(!u[a]||(rem[a]!==0&&rem[a]!==u[a]))continue;
+   used[a]=1;const v=rem[a]===0?D:L;
+   for(const j of ns[a])if(!state[j])mark(j,v);
+   continue;
+  }
+  const a=pq[ph++];pIn[a]=0;
+  if(!u[a])continue;
+  const ee=links[a];
+  for(let z=0;z<ee.length&&filled<n;z++){
+   let e=edges[ee[reverse?ee.length-1-z:z]];
+   if(!mask[e.a]||!mask[e.b]||!u[e.a]||!u[e.b])continue;
+   let delta=rem[e.a]-rem[e.b],pc=0,qc=0;
+   for(const j of e.p)if(!state[j])pc++;
+   for(const j of e.q)if(!state[j])qc++;
+   if(!pc&&!qc)continue;
+   if(delta!==pc&&delta!==-qc)continue;
+   used[e.a]=used[e.b]=1;
+   const av=delta===pc?L:D,bv=av===L?D:L;
+   for(const j of e.p)if(!state[j])mark(j,av);
+   for(const j of e.q)if(!state[j])mark(j,bv);
+  }
+ }
+ return {solved:filled===n,used,filled};
+}
+// Prefer deductions that determine the largest number of cells for the
+// fewest newly used numbers, avoiding a proof full of one-cell deductions.
+function economicalProof(r,mask,graph,reverse=false){
+ const n=r.count,ns=r.neighbors,edges=graph.edges,links=graph.links,total=n+edges.length;
+ const state=new Uint8Array(n),u=new Uint8Array(n),rem=new Int8Array(r.clues),used=new Uint8Array(n);
+ const versions=new Int32Array(total),queued=new Uint8Array(total),dirty=[],heap=[];
+ let filled=0;
+ function push(id,score){const item={id,score,v:versions[id]};let i=heap.length;heap.push(item);while(i){let p=(i-1)>>1;if(heap[p].score>=score)break;heap[i]=heap[p];i=p}heap[i]=item}
+ function pop(){if(!heap.length)return null;let top=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].score>heap[c].score)c++;if(heap[c].score<=last.score)break;heap[i]=heap[c];i=c}heap[i]=last}return top}
+ function schedule(id){if(!queued[id]){queued[id]=1;dirty.push(id)}}
+ function changed(a){if(!mask[a])return;schedule(a);for(const k of links[a]){const e=edges[k];if(mask[e.a]&&mask[e.b])schedule(n+k)}}
+ function mark(j,v){
+  if(state[j]){if(state[j]!==v)throw Error('proof conflict');return}
+  if(v!==r.answer[j])throw Error('proof mismatch');state[j]=v;filled++;
+  for(const a of ns[j])if(mask[a]){u[a]--;if(v===L)rem[a]--;changed(a)}
+ }
+ for(let i=0;i<n;i++)u[i]=ns[i].length;
+ for(let i=0;i<n;i++)if(r.guides[i])mark(i,r.guides[i]);
+ for(let i=0;i<n;i++)if(mask[i])changed(i);
+ function evaluate(id){
+  let gain=0,cost=0;
+  if(id<n){
+   if(!mask[id]||!u[id]||(rem[id]!==0&&rem[id]!==u[id]))return 0;
+   gain=u[id];cost=used[id]?0:1;
+  }else{
+   const e=edges[id-n];if(!mask[e.a]||!mask[e.b]||!u[e.a]||!u[e.b])return 0;
+   let pc=0,qc=0;for(const j of e.p)if(!state[j])pc++;for(const j of e.q)if(!state[j])qc++;
+   if(!pc&&!qc)return 0;const delta=rem[e.a]-rem[e.b];if(delta!==pc&&delta!==-qc)return 0;
+   gain=pc+qc;cost=(used[e.a]?0:1)+(used[e.b]?0:1);
+  }
+  // A deterministic tiebreak gives two different complete proofs.
+  return gain/(cost||.18)+gain*.001+(id<n?.0001:0)+(reverse?id:total-id)/total*.00001;
+ }
+ while(filled<n){
+  for(const id of dirty){queued[id]=0;versions[id]++;const score=evaluate(id);if(score>0)push(id,score)}
+  dirty.length=0;
+  let item;do{item=pop()}while(item&&item.v!==versions[item.id]);
+  if(!item)break;
+  const id=item.id;
+  if(id<n){const v=rem[id]===0?D:L;used[id]=1;changed(id);for(const j of ns[id])if(!state[j])mark(j,v)}
+  else{const e=edges[id-n];let pc=0;for(const j of e.p)if(!state[j])pc++;const av=rem[e.a]-rem[e.b]===pc?L:D,bv=av===L?D:L;used[e.a]=used[e.b]=1;changed(e.a);changed(e.b);for(const j of e.p)if(!state[j])mark(j,av);for(const j of e.q)if(!state[j])mark(j,bv)}
+ }
+ return {solved:filled===n,used,filled};
+}
+function packClues(mask){
+ let out='';for(let i=0;i<mask.length;i+=4){let v=0;for(let j=0;j<4&&i+j<mask.length;j++)v|=mask[i+j]<<j;out+=v.toString(16)}return out;
+}
+function unpackClues(str,n){
+ if(typeof str!=='string'||str.length!==Math.ceil(n/4)||!/^[0-9a-f]+$/.test(str))return null;
+ const mask=new Uint8Array(n);for(let i=0;i<n;i++)mask[i]=(parseInt(str[i>>2],16)>>(i%4))&1;return mask;
+}
+function sparsifyClues(r){
+ const base=new Uint8Array(r.hasClue),graph=createProofGraph(r);
+ r.originalClueCount=base.reduce((a,b)=>a+b,0);
+ const cacheKey='hikari-garden-sparse-min-v2:'+N+':'+r.id;
+ let packed=r.cachedSparse||null;try{packed=packed||sessionStorage.getItem(cacheKey)}catch{}
+ let cached=unpackClues(packed,r.count);
+ if(cached&&cached.every((v,i)=>!v||base[i])&&logicalProof(r,cached,graph,false).solved){
+  r.hasClue=cached;r.sparseClueCount=cached.reduce((a,b)=>a+b,0);r.cachedSparse=packed;r.verified=true;return;
+ }
+ let best=base,bestCount=r.originalClueCount;
+ // Run logical proofs in both scan directions. Unused clues cannot be
+ // needed by the chosen proof and may be removed all at once.
+ for(const reverse of [false,true]){
+  const p=economicalProof(r,base,graph,reverse);
+  if(!p.solved)continue;
+  const count=p.used.reduce((a,b)=>a+b,0);
+  if(count<bestCount){best=p.used;bestCount=count}
+ }
+ // Deterministically try removing groups of remaining clues. A successful
+ // proof is also an opportunity to discard every other unused clue.
+ // The finite search budget keeps region opening responsive on mobile.
+ const shuffled=[];for(let i=0;i<r.count;i++)if(best[i])shuffled.push(i);
+ const random=rng(19031+r.id*13+N*19);
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ let budget=80,attempt=0;
+ function tryRemove(group){
+  if(budget<=0)return;const live=group.filter(i=>best[i]);if(!live.length)return;
+  budget--;attempt++;
+  const next=new Uint8Array(best);for(const i of live)next[i]=0;
+  const proof=logicalProof(r,next,graph,attempt%2===0);
+  if(proof.solved){best=proof.used;return}
+  if(live.length>1){let mid=live.length>>1;tryRemove(live.slice(0,mid));tryRemove(live.slice(mid))}
+ }
+ // Spread removal attempts across the region rather than exhausting the
+ // budget on one cluster. Small batches make each successful cut useful.
+ const groups=18,chunk=Math.max(1,Math.ceil(shuffled.length/groups));
+ let failed=[];
+ for(let i=0;i<shuffled.length&&budget>0;i+=chunk){
+  const group=shuffled.slice(i,i+chunk),next=new Uint8Array(best);
+  for(const j of group)next[j]=0;
+  const proof=logicalProof(r,next,graph,false);budget--;attempt++;
+  if(proof.solved)best=proof.used;else failed.push(group);
+ }
+ // Then remove smaller subsets from the unsuccessful batches.
+ for(const group of failed){if(budget<=0)break;tryRemove(group)}
+ // A final one-by-one pass: once a clue cannot be removed it will
+ // still be necessary after any later removals (monotonicity).
+ function coverage(mask){const c=new Uint8Array(r.count);for(let i=0;i<r.count;i++)if(mask[i])for(const j of r.neighbors[i])c[j]++;return c}
+ let cover=coverage(best);
+ for(const j of shuffled){
+  if(!best[j])continue;
+  if(r.neighbors[j].some(i=>!r.guides[i]&&cover[i]===1))continue;
+  const next=new Uint8Array(best);next[j]=0;
+  const proof=logicalProof(r,next,graph,false);
+  if(proof.solved){best=proof.used;cover=coverage(best)}
+ }
+ const final=logicalProof(r,best,graph,false);
+ if(!final.solved)throw Error('sparse puzzle failed logical validation');
+ r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.verified=true;r.cachedSparse=packClues(best);try{sessionStorage.setItem(cacheKey,r.cachedSparse)}catch{}
 }
 function indexAt(r,x,y){if(x<r.minX||x>r.maxX||y<r.minY||y>r.maxY)return -1;return r.index[(y-r.minY)*r.w+(x-r.minX)]}
 function findDeduction(r,state,includeGuides=true){
@@ -113,17 +282,27 @@ function findDeduction(r,state,includeGuides=true){
  return null;
 }
 function loadWorld(size){
- if(started)flush();N=size;settings.size=size;saveSettings();makeRegions();loadArt();meta=stored(key('meta'),{});worldFilled=0;completedCount=0;lastDirty.clear();
+ if(started)flush();generationToken++;preparing=false;$('#preparing').hidden=true;N=size;settings.size=size;saveSettings();makeRegions();loadArt();meta=stored(key('meta'),{});worldFilled=0;completedCount=0;lastDirty.clear();
  for(const r of regions){let s=null;try{s=localStorage.getItem(key('r'+r.id))}catch{}if(s==='!'){r.complete=true;r.filled=r.count;completedCount++}else if(s&&s.length===r.count&&/^[012]+$/.test(s)){r.saved=s;r.filled=s.replace(/0/g,'').length}worldFilled+=r.filled}
  active=clamp(Number(meta.active)||0,0,regions.length-1);if(!regions[active].complete){initRegion(regions[active])}
  focus=null;hintMark=null;checkMode=false;started=true;resize();if(meta.camera&&Number.isFinite(meta.camera.x)&&Number.isFinite(meta.camera.y)&&Number.isFinite(meta.camera.s)){scale=clamp(meta.camera.s,5,72);camX=meta.camera.x;camY=meta.camera.y;clampCam()}else centerRegion(regions[active],false);
  updateStats();requestDraw();syncSettings();updateUndo();msg('数字は、自分を含む周囲9マスの明るいマスの数。');
 }
-function updateStats(){let r=regions[active];$('#areaLabel').textContent='エリア '+(active+1);$('#areaCount').textContent=fmt(r.filled)+' / '+fmt(r.count);$('#areaBar').style.width=100*r.filled/r.count+'%';$('#worldSize').textContent='('+fmt(N*N)+'マス)';let p=worldFilled/(N*N)*100;$('#worldCount').textContent=p.toFixed(p<1?3:2)+'%';$('#worldBar').style.width=p+'%';$('#areaPill').textContent=r.complete?'✦ エリア '+(r.id+1)+'　完成！':'エリア '+(r.id+1)+' / '+fmt(regions.length);$('#hint').disabled=r.complete;$('#check').disabled=r.complete;updateUndo()}
-function updateUndo(){$('#undo').disabled=!regions[active]?.history.length||regions[active]?.complete}
+function updateStats(){let r=regions[active];$('#areaLabel').textContent='エリア '+(active+1);$('#areaCount').textContent=fmt(r.filled)+' / '+fmt(r.count);$('#areaBar').style.width=100*r.filled/r.count+'%';$('#worldSize').textContent='('+fmt(N*N)+'マス)';let p=worldFilled/(N*N)*100;$('#worldCount').textContent=p.toFixed(p<1?3:2)+'%';$('#worldBar').style.width=p+'%';$('#areaPill').textContent=r.complete?'✦ エリア '+(r.id+1)+'　完成！':'エリア '+(r.id+1)+' / '+fmt(regions.length);$('#hint').disabled=r.complete||preparing;$('#check').disabled=r.complete||preparing;updateUndo()}
+function updateUndo(){$('#undo').disabled=!regions[active]?.history.length||regions[active]?.complete||preparing}
 function setMode(v){mode=v;document.querySelectorAll('[data-mode]').forEach(b=>{let active=Number(b.dataset.mode)===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))})}
 function releaseRegion(r){if(!r?.ready)return;if(!r.complete&&r.state){r.saved=encode(r.state);saveRegion(r)}r.ready=false;for(const k of ['index','xs','ys','answer','clues','hasClue','neighbors','pairs','guides','state'])delete r[k]}
-function activate(id,center=true){if(id<0||id>=regions.length)return;if(id!==active)releaseRegion(regions[active]);active=id;const r=regions[id];if(!r.complete)initRegion(r);focus=null;hintMark=null;checkMode=false;if(center)centerRegion(r,false);updateStats();requestDraw();dirty();msg(r.complete?'完成済みのエリア。全体図から別の場所へ移動できます。':'タップで塗る・スワイプで移動。エリア外の数字は数えません。')}
+function activate(id,center=true){
+ if(id<0||id>=regions.length)return;
+ const ticket=++generationToken;if(id!==active)releaseRegion(regions[active]);active=id;
+ const r=regions[id];focus=null;hintMark=null;checkMode=false;if(center)centerRegion(r,false);
+ const finish=()=>{if(ticket!==generationToken)return;preparing=false;$('#preparing').hidden=true;updateStats();requestDraw();dirty();msg(r.complete?'完成済みのエリア。全体図から別の場所へ移動できます。':'タップで塗る・スワイプで移動。エリア外の数字は数えません。')};
+ if(!r.complete&&!r.ready){
+  preparing=true;$('#preparing').hidden=false;updateStats();requestDraw();
+  // Paint the loading state before the logical minimisation runs.
+  setTimeout(()=>{if(ticket!==generationToken)return;initRegion(r);finish()},45);
+ }else finish();
+}
 function nextArea(){for(let d=1;d<=regions.length;d++){let i=(active+d)%regions.length;if(!regions[i].complete){activate(i);return}}showToast('作品がすべて完成しました！');audioEffect('complete')}
 function centerRegion(r,fitAll){let aw=r.maxX-r.minX+1,ah=r.maxY-r.minY+1;scale=fitAll?clamp(Math.min((W-28)/aw,(H-72)/ah),5,54):clamp(Math.min(34,Math.max(23,Math.floor(W/13))),20,34);if(fitAll){camX=(r.minX+r.maxX+1)/2-W/(2*scale);camY=(r.minY+r.maxY+1)/2-H/(2*scale)-12/scale}else{camX=r.minX-1.0;camY=r.minY-1.8}clampCam();requestDraw()}
 function clampCam(){let padX=Math.min(9,W/(2*scale)),padY=Math.min(9,H/(2*scale));camX=clamp(camX,-padX,Math.max(-padX,N-W/scale+padX));camY=clamp(camY,-padY,Math.max(-padY,N-H/scale+padY))}
@@ -138,9 +317,9 @@ function draw(){
  for(let ty=Math.floor(y0/TILE);ty<=Math.floor(y1/TILE);ty++)for(let tx=Math.floor(x0/TILE);tx<=Math.floor(x1/TILE);tx++){
   let rr=regions[tileIds[ty*T+tx]];if(!rr)continue;let x=tx*TILE,y=ty*TILE,px=(x-camX)*s,py=(y-camY)*s;
   if(rr.complete){ctx.drawImage(art,x,y,TILE,TILE,px,py,TILE*s,TILE*s)}
-  else if(rr.id!==active){ctx.fillStyle=rr.filled?'#394844':'#223332';ctx.fillRect(px,py,TILE*s,TILE*s)}
+  else if(rr.id!==active||!r.ready){ctx.fillStyle=rr.id===active?'#2d4441':rr.filled?'#394844':'#223332';ctx.fillRect(px,py,TILE*s,TILE*s)}
  }
- if(!r.complete){
+ if(!r.complete&&r.ready){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
    if(regionAt(x,y)!==active)continue;let i=indexAt(r,x,y),v=r.state[i],px=(x-camX)*s,py=(y-camY)*s,sel=f>=0&&r.hasClue[f]&&r.neighbors[f].includes(i),source=hintSources.has(i),target=hintCells.has(i);let info=null;if(checkMode||settings.remaining||v)info=clueInfo(r,i);
    ctx.fillStyle=v===L?'#e9ce8c':v===D?'#926475':sel&&settings.focus?'#3c5953':'#2d4441';ctx.fillRect(px+.25,py+.25,s-.5,s-.5);
@@ -158,17 +337,17 @@ function draw(){
  if(s>=9){for(const rr of regions){if(rr.id===active||rr.complete||rr.maxX<x0||rr.minX>x1||rr.maxY<y0||rr.minY>y1)continue;let [tx,ty]=rr.tiles[Math.floor(rr.tiles.length/2)],px=(tx*TILE+5-camX)*s,py=(ty*TILE+5-camY)*s;ctx.fillStyle='#9db1a5';ctx.font='600 '+Math.min(16,s*.7)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('エリア '+(rr.id+1),px,py);ctx.font='11px system-ui';ctx.fillText(rr.filled?Math.floor(rr.filled/rr.count*100)+'%':'未着手',px,py+17)}}
 }
 function place(x,y){
- let id=regionAt(x,y);if(id<0)return;if(id!==active){activate(id,false);return}let r=regions[id];if(r.complete)return;let i=indexAt(r,x,y);if(i<0)return;focus={id,i};hintMark=null;checkMode=false;const old=r.state[i];if(old!==mode){r.history.push([i,old]);if(r.history.length>1000)r.history.shift();writeCell(r,i,mode);if(!r.complete)audioEffect(mode===L?'light':mode===D?'dark':'erase')}else{requestDraw()}
+ if(preparing)return;let id=regionAt(x,y);if(id<0)return;if(id!==active){activate(id,false);return}let r=regions[id];if(r.complete)return;let i=indexAt(r,x,y);if(i<0)return;focus={id,i};hintMark=null;checkMode=false;const old=r.state[i];if(old!==mode){r.history.push([i,old]);if(r.history.length>1000)r.history.shift();writeCell(r,i,mode);if(!r.complete)audioEffect(mode===L?'light':mode===D?'dark':'erase')}else{requestDraw()}
  if(!r.complete){let k=clueInfo(r,i);let guide=r.guides[i]?'　手がかり：'+(r.guides[i]===L?'明るい':'暗い'):'';msg(r.hasClue[i]?'数字 '+r.clues[i]+' ｜ 明 '+k.bright+' ｜ 未確定 '+k.unknown+' ｜ 残り明 '+k.rem+guide:'数字のないマス。周囲の数字を手がかりに塗ってね。'+guide)}
 }
 function writeCell(r,i,v){let old=r.state[i];if(old===v)return;r.state[i]=v;let delta=(v!==0?1:0)-(old!==0?1:0);r.filled+=delta;worldFilled+=delta;dirty(r);if(r.filled===r.count){let good=true;for(let j=0;j<r.count;j++)if(r.state[j]!==r.answer[j]){good=false;break}if(good){r.complete=true;completedCount++;r.history=[];focus=null;hintMark=null;checkMode=false;audioEffect('complete');showToast('✦ エリア '+(r.id+1)+' 完成！');$('#boardWrap').classList.add('flash');setTimeout(()=>$('#boardWrap').classList.remove('flash'),650);msg('おめでとう！絵が現れました。次のエリアへ進めます。');if(completedCount===regions.length)showToast('✦ 星降る谷、全マス完成！');flush()}else{checkMode=true;msg('全マスを塗りました。数字と矛盾するところを確認してね。');showToast('もう少し！数字を確認してね')}}updateStats();requestDraw()}
-function undo(){let r=regions[active];if(r.complete||!r.history.length)return;let [i,v]=r.history.pop();hintMark=null;checkMode=false;focus={id:r.id,i};writeCell(r,i,v);msg('直前の操作を戻しました。');audioEffect('erase')}
+function undo(){let r=regions[active];if(preparing||r.complete||!r.history.length)return;let [i,v]=r.history.pop();hintMark=null;checkMode=false;focus={id:r.id,i};writeCell(r,i,v);msg('直前の操作を戻しました。');audioEffect('erase')}
 function hint(){
- let r=regions[active];if(r.complete)return;let result=findDeduction(r,r.state,true);if(!result){msg('今の塗り方から確定できる場所が見つかりません。確認ボタンで矛盾を探してね。');checkMode=true;requestDraw();return}
+ let r=regions[active];if(preparing||r.complete)return;let result=findDeduction(r,r.state,true);if(!result){msg('今の塗り方から確定できる場所が見つかりません。確認ボタンで矛盾を探してね。');checkMode=true;requestDraw();return}
  hintMark=result;focus=null;const i=result.cells.length?result.cells[0][0]:result.sources[0];let x=r.xs[i],y=r.ys[i];if(x<camX+1||x>camX+W/scale-1||y<camY+2||y>camY+H/scale-1){camX=x+.5-W/(2*scale);camY=y+.5-H/(2*scale);clampCam()}
  if(result.type==='guide')msg('手がかり：太陽は明るい、月は暗いマス。そこから始めよう！');else if(result.type==='zero')msg('青枠の数字は必要な明るいマスがそろっています。緑枠の未確定マスはすべて暗い。');else if(result.type==='full')msg('青枠の数字では、残った未確定マスがすべて明るくなります。');else if(result.type==='overlap'){let [a,b]=result.sources,aa=clueInfo(r,a).rem,bb=clueInfo(r,b).rem,onlyA=r.neighbors[a].filter(j=>!r.state[j]&&!r.neighbors[b].includes(j)),aBright=aa-bb===onlyA.length;msg('青枠の残り明 '+aa+'、紫枠 '+bb+'。青側だけの未確定マスは'+(aBright?'明':'暗')+'、紫側だけは'+(aBright?'暗':'明')+'と確定。');}else{msg('青枠の数字と、今の塗り方が矛盾しています。確認してね。');checkMode=true}requestDraw();dirty()
 }
-function check(){let r=regions[active];if(r.complete)return;checkMode=!checkMode;hintMark=null;if(!checkMode){msg('矛盾表示をオフにしました。');requestDraw();return}let bad=0;for(let i=0;i<r.count;i++)if((r.hasClue[i]&&clueInfo(r,i).bad)||(r.guides[i]&&r.state[i]&&r.state[i]!==r.guides[i]))bad++;msg(bad?'矛盾している数字・手がかりが '+bad+' 個あります。赤い枠を確認してね。':'今のところ数字・手がかりとの直接の矛盾はありません。');requestDraw()}
+function check(){let r=regions[active];if(preparing||r.complete)return;checkMode=!checkMode;hintMark=null;if(!checkMode){msg('矛盾表示をオフにしました。');requestDraw();return}let bad=0;for(let i=0;i<r.count;i++)if((r.hasClue[i]&&clueInfo(r,i).bad)||(r.guides[i]&&r.state[i]&&r.state[i]!==r.guides[i]))bad++;msg(bad?'矛盾している数字・手がかりが '+bad+' 個あります。赤い枠を確認してね。':'今のところ数字・手がかりとの直接の矛盾はありません。');requestDraw()}
 let audioCtx=null;
 function audioEffect(type){if(!settings.sound||!settings.volume)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});let t=audioCtx.currentTime,vol=settings.volume/100;function tone(freq,at,dur,gain,shape='sine',end=freq*.72){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=shape;o.frequency.setValueAtTime(freq,at);o.frequency.exponentialRampToValueAtTime(Math.max(30,end),at+dur);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*vol),at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g).connect(audioCtx.destination);o.start(at);o.stop(at+dur+.01)}
  if(type==='light'){tone(840,t,.10,.10,'sine',490);tone(1560,t,.045,.018,'triangle',770)}else if(type==='dark'){tone(470,t,.11,.10,'sine',210);tone(760,t,.05,.019,'triangle',330)}else if(type==='erase'){tone(1050,t,.085,.045,'triangle',220)}else{[660,880,1100,1320].forEach((f,i)=>tone(f,t+i*.075,.23,.075,'sine',f*.98))}
