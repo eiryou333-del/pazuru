@@ -30,13 +30,13 @@ header{padding:10px 14px 8px;display:flex;gap:12px;align-items:center;justify-co
 <script>
 'use strict';
 const $=s=>document.querySelector(s), board=$('#board'), ctx=board.getContext('2d',{alpha:false}), wrap=$('#boardWrap');
-const PREFIX='hikari-garden-v2:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
+const PREFIX='hikari-garden-v3:', META=PREFIX+'settings', TILE=10, BLOCK=5, U=0,D=1,L=2;
 const fmt=n=>n.toLocaleString('ja-JP'), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function mix(n){n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0}
 function hash(x,y,z=0){return mix(Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z+53,83492791))/4294967296}
 function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 function stored(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
-let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,stored('hikari-garden-v1:settings',{})));
+let settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,stored('hikari-garden-v2:settings',stored('hikari-garden-v1:settings',{}))));
 if(![200,500,1000].includes(settings.size))settings.size=1000;
 let N=1000,T=100, tileIds,regions=[],art,bits,artData,active=0,worldFilled=0,completedCount=0,mode=L,focus=null,hintMark=null,checkMode=false,toastTimer,saveTimer,lastDirty=new Set(),saveProblem=false;
 let scale=26,camX=0,camY=0,W=0,H=0,DPR=1,raf=0,started=false;
@@ -231,7 +231,7 @@ function directProof(r,mask){
 // Finally derive the numbers from the answer and verify them from blank.
 function generateDirectPuzzle(r){
  const n=r.count,ns=r.neighbors,answer=new Uint8Array(n),mask=new Uint8Array(n);
- const open=new Uint8Array(n),priority=new Float32Array(n),random=rng(746819+N*997+r.id*8191);
+ const open=new Uint8Array(n),priority=new Float32Array(n),random=rng(927643+N*997+r.id*8191);
  for(let i=0;i<n;i++){open[i]=ns[i].length;priority[i]=random()}
  let filled=0;
  function assignGroup(i){
@@ -242,26 +242,31 @@ function generateDirectPuzzle(r){
    else{known++;if(answer[j]===L)bright++}
   }
   let p=.27+.46*(target/unknown);if(known)p=p*.73+(1-bright/known)*.27;
-  let value=random()<p?L:D;
+  // Except for a planned starting clue, force every selected
+  // neighbourhood to contain both light and dark cells.
+  let value=known&&bright===known?D:known&&bright===0?L:random()<p?L:D;
   mask[i]=1;
   for(const j of ns[i])if(!answer[j]){
    answer[j]=value;filled++;
    for(const k of ns[j])open[k]--;
   }
  }
- // A few independent starting windows keep the puzzle approachable in
- // different parts of every region, rather than forcing a long chain.
- for(const [tx,ty] of r.tiles){
-  let x=tx*TILE+3+Math.floor(random()*4),y=ty*TILE+3+Math.floor(random()*4);
-  let i=indexAt(r,x,y);if(i>=0)assignGroup(i);
+ // Only one to three independent starting windows in the entire area.
+ // The first one is near the upper-left; the others are spaced out.
+ const seedCount=Math.max(1,Math.ceil(n/850));
+ for(let k=0;k<seedCount;k++){
+  const ti=seedCount===1?0:Math.round(k*(r.tiles.length-1)/(seedCount-1));
+  const [tx,ty]=r.tiles[ti],x=tx*TILE+3+Math.floor(random()*4),y=ty*TILE+3+Math.floor(random()*4);
+  const i=indexAt(r,x,y);if(i>=0)assignGroup(i);
  }
  while(filled<n){
   let best=-1,score=-Infinity;
   for(let i=0;i<n;i++){
-   let u=open[i];if(!u)continue;
-   let known=ns[i].length-u;
-   // Prefer large groups, while growing from existing solved neighbourhoods.
-   let merit=u+(known?3.1:0)+priority[i]*1.7-(u===1?2.0:0);
+   let u=open[i],known=ns[i].length-u;
+   // Grow strictly from previously assigned neighbourhoods, never from
+   // a fresh unknown block. Each new clue will therefore be mixed.
+   if(!u||!known)continue;
+   let merit=u+priority[i]*3.1-(u===1?2.2:0);
    if(merit>score){score=merit;best=i}
   }
   if(best<0)throw Error('問題生成が中断されました');
@@ -287,7 +292,9 @@ function generateDirectPuzzle(r){
  }
  const proof=directProof(r,best);
  if(!proof.solved||proof.filled!==n)throw Error('最終検証に失敗しました');
- r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.verified=true;
+ let extremes=0;for(let i=0;i<n;i++)if(best[i]&&(r.clues[i]===0||r.clues[i]===ns[i].length))extremes++;
+ if(extremes<1||extremes>seedCount)throw Error('開始用の数字の個数が想定外です');
+ r.hasClue=best;r.sparseClueCount=best.reduce((a,b)=>a+b,0);r.startClueCount=extremes;r.verified=true;
 }
 function findDeduction(r,state){
  let first=null,visible=null;
@@ -421,8 +428,8 @@ function toggleRemaining(v){settings.remaining=v;syncSettings();saveSettings();r
 $('#remaining').onclick=()=>toggleRemaining(!settings.remaining);$('#remainingToggle').onchange=e=>toggleRemaining(e.target.checked);
 $('#sound').onchange=e=>{settings.sound=e.target.checked;saveSettings();if(settings.sound)audioEffect('light')};$('#volume').oninput=e=>{settings.volume=Number(e.target.value);$('#volumeText').textContent=settings.volume+'%';saveSettings()};$('#volume').onchange=()=>audioEffect('light');$('#focusToggle').onchange=e=>{settings.focus=e.target.checked;saveSettings();requestDraw()};
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{let size=Number(b.dataset.size);if(size===N)return;closeDialogs();loadWorld(size);showToast(fmt(size*size)+' マスの庭を開きました')});
-$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v2',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-direct-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
-$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format==='hikari-garden-v1'){showToast('旧版のセーブは新しい問題に引き継げません');return}if(b.format!=='hikari-garden-v2'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v2:(settings|(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
+$('#backup').onclick=()=>{flush();let data={format:'hikari-garden-v3',data:{}};try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(PREFIX))data.data[k]=localStorage.getItem(k)}let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hikari-garden-direct-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);showToast('バックアップを書き出しました')}catch{showToast('バックアップできませんでした')}};
+$('#restore').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.format==='hikari-garden-v1'||b.format==='hikari-garden-v2'){showToast('旧版のセーブは新しい問題に引き継げません');return}if(b.format!=='hikari-garden-v3'||!b.data||typeof b.data!=='object')throw Error();let entries=Object.entries(b.data);if(entries.some(([k,v])=>!/^hikari-garden-v3:(settings|(200|500|1000):(meta|r\d+))$/.test(k)||typeof v!=='string'||v.length>3000))throw Error();if(!confirm('バックアップの内容で全サイズの進捗を復元します。よろしいですか？'))return;flush();let previous={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith(PREFIX))previous[k]=localStorage.getItem(k)}try{for(const k of Object.keys(previous))localStorage.removeItem(k);for(const [k,v] of entries)localStorage.setItem(k,v)}catch(err){for(const [k] of entries)localStorage.removeItem(k);for(const [k,v] of Object.entries(previous))localStorage.setItem(k,v);throw err}started=false;settings=Object.assign({size:1000,sound:true,volume:35,focus:true,remaining:false},stored(META,{}));if(![200,500,1000].includes(settings.size))settings.size=1000;document.querySelectorAll('.overlay').forEach(x=>x.hidden=true);loadWorld(settings.size);showToast('バックアップを復元しました')}catch(err){showToast('このバックアップは読み込めませんでした')}};
 window.addEventListener('keydown',e=>{if(document.querySelector('.overlay:not([hidden])')){if(e.key==='Escape')closeDialogs();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='1')setMode(L);if(e.key==='2')setMode(D);if(e.key==='3')setMode(U);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}if(e.key==='+'||e.key==='=')zoomAt(1.2);if(e.key==='-')zoomAt(.83);if(e.key.toLowerCase()==='m')openDialog('#mapDialog');if(e.key.startsWith('Arrow')){e.preventDefault();let d=4;if(e.key==='ArrowLeft')camX-=d;if(e.key==='ArrowRight')camX+=d;if(e.key==='ArrowUp')camY-=d;if(e.key==='ArrowDown')camY+=d;clampCam();dirty();requestDraw()}});
 loadWorld(settings.size);
 </script>
